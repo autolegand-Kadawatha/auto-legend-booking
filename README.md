@@ -1,0 +1,150 @@
+# AUTO LEGEND — QR Booking System
+
+Customer booking form + hidden workshop admin panel for **AUTO LEGEND**
+(Kirillawala, Kadawatha). Designed to match <https://www.autolegendsl.com/>:
+black `#050505` / red `#e00000`, Oswald + Inter fonts, own logo and workshop photos.
+
+**No server rent.** Architecture:
+
+```
+Customer invoice QR
+        |
+        v
+GitHub Pages (free static site)  -->  Supabase (free tier)
+index.html  (booking form)           - bookings table (database)
+admin/index.html (hidden panel)      - vehicle-photos bucket (photos)
+                                     - Auth (admin login) + RLS security
+```
+
+GitHub Pages walin data save karanna baa. Ekai free Supabase ekak connect
+karanne. Supabase free tier eka me shop ekata athi — rent ekak nehe.
+
+---
+
+## Customer flow (QR eken enawa)
+
+1. Customer invoice eke thiyena QR eka scan karanawa -> `index.html`
+2. Name, WhatsApp number, vehicle (make/model + plate), preferred date/time,
+   ona weda (services), work details, vehicle photos (up to 5) purawanawa
+3. Submit kalama details + photos Supabase walata save wenawa, customer ta
+   reference code ekak (e.g. `AL-XXXXXX`) hawenawa
+4. Shop eken admin panel eken balala customer ta **Call / WhatsApp** karanawa,
+   status eka `New -> Called -> Confirmed -> Done` kiyala update karanawa
+
+## Admin panel (hidden)
+
+- URL: `<site-url>/admin/` — public site eke link karala nehe, Google walata
+  `noindex` + `robots.txt` walin block karala thiyanawa.
+- Live mode (Supabase): real login = shop email + password (Supabase Auth).
+  Visitors ta puluwan dewal: booking ekak **insert karana eka witharai**
+  (RLS policy). Bookings/photos balanna puluwan signed-in admin ta witharai.
+- Dashboard eke live **Sri Lanka time (Asia/Colombo)** clock eka, stats,
+  search/filter, Call + WhatsApp buttons, photo viewer thiyanawa.
+- New bookings panel eke auto-refresh wenawa (every 60s, live mode).
+
+---
+
+## 1) Test karanna (demo mode, 1 device witharai)
+
+Supabase connect kalata kalin site eka demo mode walin run wenawa:
+bookings save wenne me browser eke witharai (localStorage). Design, form,
+photos, admin panel test karanna witharak meka.
+
+```bash
+python3 -m http.server 8000
+# browser eken: http://localhost:8000/          (customer form)
+# admin panel : http://localhost:8000/admin/    (password: Legend2026!)
+```
+
+**QR eka print karanna kalin Supabase connect karanna.** Nebathnam customer
+phone eken ena bookings shop eken penne nehe.
+
+### Demo password change karanna (optional, demo test ekata witharak)
+
+```bash
+python3 -c "import hashlib; print(hashlib.sha256('YOUR_NEW_PASSWORD'.encode()).hexdigest())"
+```
+
+Ahala ena hash eka `js/config.js` eke `demoPasswordHash` walata danna.
+
+---
+
+## 2) Supabase free connect karanna (live, ~10 mins, rent nehe)
+
+1. <https://supabase.com> walata gihin **GitHub account eken sign in** wenna.
+2. **New project**: name `auto-legend`, region **Southeast Asia (Singapore)**
+   thora ganna. Database password ekak generate karala save karaganna
+   (meka admin login password eka newei).
+3. Left menu **SQL Editor > New query**. `supabase/schema.sql` file eke
+   thiyena okkoma paste karala **Run** karanna.
+   (Bookings table, `vehicle-photos` bucket, security policies hadenawa.)
+4. **Authentication > Users > Add user**: shop email ekai, strong password
+   ekai danna, **Auto Confirm User** check karala create karanna.
+   **ME email/password thamai admin panel login eka.**
+5. **Project Settings > API**: `Project URL` ekai `anon public` key ekai
+   copy karala `js/config.js` walata fill karanna:
+
+   ```js
+   supabaseUrl: "https://xxxxxxxx.supabase.co",
+   supabaseAnonKey: "eyJ...",
+   ```
+
+6. Commit + push karanna (GitHub Pages eka auto update wenawa).
+7. **Test**: phone eken site eka open karala test booking ekak (photo ekka)
+   submit karanna. `/admin/` walata gihin hadapu email/password walin login
+   wenna. Booking eka + photo eka penawanam, Call/WhatsApp buttons weda
+   nam, status change karala balanna. **Ethakota witharak QR eka print
+   karanna.**
+
+> Supabase free project eka nikan thibbama auto-pause wenawa (kawadaka hari).
+> E welawata supabase.com walin project eka resume kalama aaya weda karanawa.
+
+---
+
+## 3) GitHub Pages walata live karanna
+
+- Repo eka **public** wenna ona (free account walin private repo Pages nehe).
+- Settings > Pages > Branch `main` / root. (Me repo eke zaten gh CLI walin
+  enable karala thiyanawa nam eka thamai.)
+- Site URL: `https://yohanapple76-bot.github.io/auto-legend-booking/`
+- Admin URL (bookmark karaganna): `https://yohanapple76-bot.github.io/auto-legend-booking/admin/`
+
+QR card image eka: `assets/qr-booking-card.png` — invoice ekata print
+karanna lagey design karala thiyanawa. Eka scan kalama site eka open wenawa.
+
+---
+
+## Files
+
+| File | Mokakda |
+|---|---|
+| `index.html` | Customer booking form (QR target) |
+| `admin/index.html` | Hidden admin panel |
+| `js/config.js` | Supabase keys, shop phone/address, demo password hash |
+| `js/api.js` | Data layer (Supabase / demo switch) |
+| `js/app.js` | Public form: time slots, photo compress/preview, submit |
+| `js/admin.js` | Admin: login, SL clock, list, statuses, call/WhatsApp |
+| `css/style.css`, `css/admin.css` | AUTO LEGEND black/red styling |
+| `supabase/schema.sql` | Database + storage + security setup |
+| `assets/` | Shop logo, workshop photos, QR card |
+
+## Customize karanna ona nam
+
+- **Phone/address/hours**: `js/config.js` (shop section) + `index.html` footer.
+- **Services list**: `index.html` eke checkboxes (4) section eka.
+- **Time slots**: `js/app.js` fillSlots() — danata 9:00 AM–6:30 PM every 30 mins.
+- **Admin email/password**: Supabase > Authentication > Users (live mode).
+
+## Troubleshooting
+
+- **Booking admin eke penne nehe**: demo mode da? Supabase keys `config.js`
+  walata dalada? Phone eken submit kala nam demo data shop PC eke penne
+  nehe — live mode walata Supabase connect karanna.
+- **Photo upload fail**: `schema.sql` aaya run kalada? Bucket eka
+  `vehicle-photos` kiyala hadilada? anon key eka hariyata copy kalada?
+- **Admin login fail (live)**: Authentication > Users wala user eka
+  "Auto Confirm" karalada? Email/password hariyata gahuwada?
+- **"Session eka expire una"**: aaya login wenna. Normal deyak.
+
+Status meanings: `New` (aluth booking) -> `Called` (shop eken call kala) ->
+`Confirmed` (welawa confirm una) -> `Done` (weda iwara) / `Cancelled`.

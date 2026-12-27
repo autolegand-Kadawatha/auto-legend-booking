@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Workshop Admin — AUTO LEGEND</title>
+<link rel="icon" href="../assets/auto-legend-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-shell" id="loginView">
+  <form class="login-card" id="loginForm" novalidate>
+    <img class="logo" src="../assets/auto-legend-logo.png" alt="AUTO LEGEND">
+    <h1>Workshop Admin</h1>
+    <p class="sub">AUTO LEGEND &bull; Kirillawala, Kadawatha</p>
+    <div class="error-box" id="loginError" role="alert"></div>
+    <div class="field" id="emailField" style="display:none">
+      <label for="loginEmail">Admin email</label>
+      <input id="loginEmail" type="email" autocomplete="username" placeholder="shop email">
+    </div>
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password eka danna" required>
+    </div>
+    <button type="submit" class="btn btn-red login-btn" id="loginBtn">Login</button>
+    <p class="small muted" id="loginHint" style="margin-top:14px"></p>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashView" class="hidden">
+  <header class="dash-head">
+    <div class="wrap dash-head-in">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="../assets/auto-legend-logo.png" alt="AUTO LEGEND">
+        <span class="t">ADMIN PANEL</span>
+      </div>
+      <button type="button" class="btn btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="clock-card">
+      <div>
+        <div class="lbl">Sri Lanka time &bull; Asia/Colombo</div>
+        <div class="clock" id="slClock">--:--:--</div>
+      </div>
+      <div style="text-align:right">
+        <div class="clock-date" id="slDate">—</div>
+        <div class="muted small">Workshop open until 7:00 PM</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="v" id="statTotal">0</div><div class="l">All bookings</div></div>
+      <div class="stat alert"><div class="v" id="statNew">0</div><div class="l">New requests</div></div>
+      <div class="stat"><div class="v" id="statConfirmed">0</div><div class="l">Confirmed</div></div>
+      <div class="stat"><div class="v" id="statToday">0</div><div class="l">Today</div></div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search name, phone, plate, reference..." aria-label="Search bookings">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="new">New</option>
+        <option value="called">Called</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="done">Done</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <button type="button" class="btn" id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="error-box" id="dashError" role="alert"></div>
+    <div id="bookingsList"></div>
+
+    <div class="empty hidden" id="emptyState">
+      <div class="big">No bookings yet</div>
+      <p>Customer booking ekak apputama mehe penanawa.<br>Invoice QR eken form eka purawala submit kalama details meheta enawa.</p>
+    </div>
+
+    <p class="dash-foot">AUTO LEGEND workshop admin &bull; Times shown in Sri Lanka time (Asia/Colombo)<br>
+    <span id="modeNote"></span></p>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button type="button" class="btn btn-red close" id="lightboxClose">Close</button>
+  <img id="lightboxImg" alt="Vehicle photo enlarged">
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

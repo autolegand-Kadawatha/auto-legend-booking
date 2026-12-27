@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTO LEGEND — Book Your Visit | Car Audio, Tinting &amp; Styling, Kadawatha</title>
+<meta name="description" content="AUTO LEGEND, Kirillawala Kadawatha — send your vehicle photos and pick a convenient time. We will call you to confirm. Car audio, tinting, wrapping, body kits and face-lift conversions.">
+<link rel="icon" href="assets/auto-legend-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="https://www.autolegendsl.com/" aria-label="AUTO LEGEND website">
+      <img class="logo" src="assets/auto-legend-logo.png" alt="AUTO LEGEND — Beyond the Drive">
+    </a>
+    <div class="topbar-right">
+      <span class="sl-chip" title="Sri Lanka time (Asia/Colombo)">SL time <b id="slTimePublic">--:--:--</b></span>
+      <a class="btn btn-red btn-sm" href="tel:+94765276052">Call 076 527 6052</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="kicker">Kirillawala &bull; Kadawatha</div>
+    <h1>Your car. <span class="thin">Your legend.</span></h1>
+    <p>Premium car audio, vehicle tinting and bold exterior styling — all under one roof.
+       Send your vehicle photos here and pick a convenient time. We will call you to confirm.</p>
+    <div class="hero-btns">
+      <a class="btn btn-red" href="#booking">Book a visit</a>
+      <a class="btn btn-ghost" href="https://share.google/uDU6ygRlWhQ3AYp3T" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <div class="hero-chips">
+      <span class="hchip"><b>Call / WhatsApp</b> 076 527 6052</span>
+      <span class="hchip">No. 35/1, Kirillawala, Kadawatha</span>
+      <span class="hchip"><b>Open until 7:00 PM</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="booking">
+
+  <form class="form-card" id="bookingForm" novalidate>
+    <div class="form-head">
+      <h2>Book your <span>visit</span></h2>
+      <p>ඔබේ විස්තර සහ වාහනයේ photos ටික එවන්න. අපි ඒක බලලා call කරලා වෙලාව confirm කරන්නම්.</p>
+      <div class="demo-note" id="demoNote">Demo mode: මේක test එකක් නිසා විස්තර save වෙන්නේ මේ device එකේ විතරයි. Live එකට Supabase connect කළාට පස්සේ shop එකට කෙලින්ම එනවා.</div>
+    </div>
+
+    <fieldset>
+      <legend><span class="n">1</span> Your details</legend>
+      <div class="grid2">
+        <div class="field">
+          <label for="customerName">Full name *</label>
+          <input id="customerName" name="customer_name" type="text" placeholder="e.g. Kasun Perera" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number (WhatsApp) *</label>
+          <input id="phone" name="phone" type="tel" placeholder="07x xxx xxxx" required autocomplete="tel" inputmode="tel">
+          <div class="hint">අපි මේ number එකටම call කරලා වෙලාව confirm කරනවා.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">2</span> Your vehicle</legend>
+      <div class="grid2">
+        <div class="field">
+          <label for="vehicleBrand">Vehicle brand *</label>
+          <select id="vehicleBrand" name="vehicle_brand">
+            <option value="" selected>Brand eka thora ganna</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Honda">Honda</option>
+            <option value="Suzuki">Suzuki</option>
+            <option value="Mitsubishi">Mitsubishi</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Daihatsu">Daihatsu</option>
+            <option value="Mazda">Mazda</option>
+            <option value="Subaru">Subaru</option>
+            <option value="Isuzu">Isuzu</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Kia">Kia</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="BMW">BMW</option>
+            <option value="Audi">Audi</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vehicleModel">Model *</label>
+          <input id="vehicleModel" name="vehicle_model" type="text" placeholder="e.g. Aqua, Vezel, Premio" required>
+        </div>
+      </div>
+      <div class="field" id="otherBrandField" style="display:none;margin-top:14px">
+        <label for="otherBrand">Brand name *</label>
+        <input id="otherBrand" type="text" placeholder="e.g. Proton, Perodua">
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="field">
+          <label for="plateNumber">Number plate <span class="opt">(optional, but helpful)</span></label>
+          <input id="plateNumber" name="plate_number" type="text" placeholder="e.g. CAR-1234" style="text-transform:uppercase">
+        </div>
+        <div class="field">
+          <label for="vehicleYear">Year <span class="opt">(optional)</span></label>
+          <input id="vehicleYear" name="vehicle_year" type="text" inputmode="numeric" placeholder="e.g. 2018" maxlength="4">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">3</span> Preferred time to come</legend>
+      <div class="grid2">
+        <div class="field">
+          <label for="preferredDate">Date *</label>
+          <input id="preferredDate" name="preferred_date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="preferredTime">Time *</label>
+          <select id="preferredTime" name="preferred_time">
+            <option value="Call to confirm" selected>වෙලාවක් දාගන්න — අපි call කරලා confirm කරන්නම්</option>
+          </select>
+          <div class="hint">Workshop open until 7:00 PM.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">4</span> Work you need</legend>
+      <div class="services" id="servicesGroup">
+        <label class="svc"><input type="checkbox" value="Car Audio System"> <span>Car Audio System<small>Speakers, amplifier, subwoofer</small></span></label>
+        <label class="svc"><input type="checkbox" value="Android Player / Head Unit"> <span>Android Player / Head Unit<small>Player, camera, CarPlay</small></span></label>
+        <label class="svc"><input type="checkbox" value="Vehicle Tinting"> <span>Vehicle Tinting<small>Privacy, glare &amp; UV protection</small></span></label>
+        <label class="svc"><input type="checkbox" value="Body Wrapping"> <span>Body Wrapping<small>Colour change / custom finish</small></span></label>
+        <label class="svc"><input type="checkbox" value="Body Kit"> <span>Body Kit<small>Exterior styling upgrade</small></span></label>
+        <label class="svc"><input type="checkbox" value="Face-Lift Conversion"> <span>Face-Lift Conversion<small>Newer-model appearance</small></span></label>
+        <label class="svc"><input type="checkbox" value="Repair / Other"> <span>Repair / Other<small>Audio repair or something else</small></span></label>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="workDetails">Tell us about the work *</label>
+        <textarea id="workDetails" name="work_details" rows="4" placeholder="e.g. Front speakers දෙකක් දාන්න ඕන, හොඳ bass එකක් එක්ක. Android player එකක් බලන්නත් ඕන." required></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="n">5</span> Vehicle photos</legend>
+      <label class="dropzone" id="dropzone" for="photoInput">
+        <span class="dz-t">Photos තෝරන්න / camera එකෙන් ගන්න</span>
+        <span class="dz-s" style="display:block">Up to 5 photos — front, inside, current audio setup වගේ දේවල් එවන්න. (optional)</span>
+      </label>
+      <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      <div class="photo-grid" id="photoPreview"></div>
+      <div class="hint" id="photoCount"></div>
+    </fieldset>
+
+    <div class="error-box" id="errorBox" role="alert"></div>
+
+    <button type="submit" class="btn btn-red submit-btn" id="submitBtn">Booking එක එවන්න</button>
+    <p class="privacy">Your details go only to the AUTO LEGEND workshop. No spam — we will call you about this booking only.</p>
+  </form>
+
+  <section class="success-card" id="successView">
+    <div class="check-ring">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff242b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    </div>
+    <h2>Booking received</h2>
+    <p class="sub">ස්තුතියි! ඔබගේ විස්තර අපට ලැබුණා. අපි මේ number එකට call කරලා වෙලාව confirm කරන්නම්.</p>
+    <div><span class="ref-code" id="sumRef">AL-------</span></div>
+    <dl class="sum-box">
+      <div><dt>Name</dt><dd id="sumName">—</dd></div>
+      <div><dt>Vehicle</dt><dd id="sumVehicle">—</dd></div>
+      <div><dt>Preferred</dt><dd id="sumWhen">—</dd></div>
+      <div><dt>Work</dt><dd id="sumServices">—</dd></div>
+    </dl>
+    <div class="success-btns">
+      <a class="btn btn-red" href="tel:+94765276052">Call the shop</a>
+      <a class="btn btn-ghost" id="waShopBtn" href="https://wa.me/94765276052" target="_blank" rel="noopener">WhatsApp the shop</a>
+      <a class="btn btn-ghost" href="https://share.google/uDU6ygRlWhQ3AYp3T" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <p style="margin-top:16px"><button type="button" class="btn btn-sm" id="newBookingBtn" style="background:none;border:0;color:#9ca0a8;text-decoration:underline">Send another booking</button></p>
+  </section>
+
+  <section class="gallery">
+    <h2>The <span>workshop</span></h2>
+    <div class="g-grid">
+      <figure><img src="assets/showroom.jpg" alt="AUTO LEGEND showroom" loading="lazy"><figcaption>Accessories &amp; gear</figcaption></figure>
+      <figure><img src="assets/interior.jpg" alt="AUTO LEGEND interior work" loading="lazy"><figcaption>Detail-driven setup</figcaption></figure>
+      <figure><img src="assets/workshop-1.jpg" alt="AUTO LEGEND workshop" loading="lazy"><figcaption>Vehicle styling bay</figcaption></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">AUTO LEGEND — BEYOND THE DRIVE</div>
+    <p>No. 35/1, Kirillawala, Kadawatha 11850, Sri Lanka<br>
+    <a href="tel:+94765276052">076 527 6052</a> &bull; Open until 7:00 PM &bull;
+    <a href="https://share.google/uDU6ygRlWhQ3AYp3T" target="_blank" rel="noopener">Open Google Maps</a> &bull;
+    <a href="https://www.autolegendsl.com/" target="_blank" rel="noopener">autolegendsl.com</a></p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

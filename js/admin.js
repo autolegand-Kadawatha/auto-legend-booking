@@ -1,0 +1,274 @@
+/* AUTO LEGEND booking - hidden admin panel logic
+   Access: /admin/  (not linked from the public site, noindex) */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var loginView = $("loginView"), dashView = $("dashView");
+  var loginForm = $("loginForm"), loginError = $("loginError"), loginBtn = $("loginBtn");
+  var bookingsList = $("bookingsList"), emptyState = $("emptyState");
+  var dashError = $("dashError");
+  var bookings = [];
+
+  var STATUS_LABEL = { new: "New", called: "Called", confirmed: "Confirmed", done: "Done", cancelled: "Cancelled" };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- Sri Lanka clock (Asia/Colombo) ---------- */
+  var clockEl = $("slClock"), dateEl = $("slDate");
+  function tickClock() {
+    var now = new Date();
+    clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Colombo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(now);
+    dateEl.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Colombo", weekday: "long", day: "numeric", month: "long", year: "numeric"
+    }).format(now);
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* ---------- mode UI ---------- */
+  if (!AL.isDemo) {
+    $("emailField").style.display = "";
+    $("loginEmail").required = true;
+  } else {
+    $("loginHint").textContent = "Demo mode test password (owner ta dunna temporary password eka) danna.";
+    $("modeNote").textContent = "Demo mode: bookings save wenne me browser eke witharai. Live walata Supabase connect karanna (README).";
+  }
+
+  function showLogin(msg) {
+    dashView.classList.add("hidden");
+    loginView.classList.remove("hidden");
+    $("loginPassword").value = "";
+    if (msg) { loginError.textContent = msg; loginError.classList.add("show"); }
+  }
+  function showDash() {
+    loginView.classList.add("hidden");
+    dashView.classList.remove("hidden");
+    loadBookings();
+  }
+
+  loginForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    loginError.classList.remove("show"); loginError.textContent = "";
+    var email = $("loginEmail").value.trim();
+    var pass = $("loginPassword").value;
+    if (!AL.isDemo && !email) { loginError.textContent = "Admin email eka danna."; loginError.classList.add("show"); return; }
+    if (!pass) { loginError.textContent = "Password eka danna."; loginError.classList.add("show"); return; }
+    loginBtn.disabled = true; loginBtn.textContent = "Checking...";
+    try {
+      await AL.adminLogin(email, pass);
+      showDash();
+    } catch (err) {
+      loginError.textContent = err.message || "Login fail una.";
+      loginError.classList.add("show");
+    } finally {
+      loginBtn.disabled = false; loginBtn.textContent = "Login";
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", function () {
+    AL.adminLogout();
+    bookings = [];
+    showLogin();
+  });
+
+  /* ---------- data ---------- */
+  function showDashError(msg) {
+    dashError.textContent = msg;
+    dashError.classList.add("show");
+  }
+  async function loadBookings() {
+    dashError.classList.remove("show");
+    try {
+      bookings = await AL.listBookings();
+      renderBookings();
+    } catch (err) {
+      if (err.message === "__SESSION_EXPIRED__") {
+        showLogin("Session eka expire una. Aaya login wenna.");
+      } else {
+        showDashError(err.message || "Bookings load karanna bari una.");
+      }
+    }
+  }
+  $("refreshBtn").addEventListener("click", loadBookings);
+  $("searchInput").addEventListener("input", renderBookings);
+  $("statusFilter").addEventListener("change", renderBookings);
+
+  function prefDisplay(b) {
+    var d = b.preferred_date || "—";
+    var t = b.preferred_time || "";
+    if (!t || t === "Call to confirm") return d + "  (welawa call karala confirm karanna)";
+    return d + " · " + t;
+  }
+  function safePhotoSrc(u) {
+    return (typeof u === "string" && (u.indexOf("data:image/") === 0 || u.indexOf("https://") === 0)) ? u : null;
+  }
+
+  function renderBookings() {
+    /* stats */
+    $("statTotal").textContent = bookings.length;
+    $("statNew").textContent = bookings.filter(function (b) { return b.status === "new"; }).length;
+    $("statConfirmed").textContent = bookings.filter(function (b) { return b.status === "confirmed"; }).length;
+    $("statToday").textContent = bookings.filter(function (b) { return AL.util.isTodaySL(b.created_at); }).length;
+
+    /* filters */
+    var q = $("searchInput").value.trim().toLowerCase();
+    var sf = $("statusFilter").value;
+    var rows = bookings.filter(function (b) {
+      if (sf !== "all" && b.status !== sf) return false;
+      if (!q) return true;
+      var hay = [b.reference, b.customer_name, b.phone, b.vehicle_brand, b.vehicle_model, b.vehicle_year, b.plate_number, b.work_details]
+        .join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    while (bookingsList.firstChild) bookingsList.removeChild(bookingsList.firstChild);
+
+    if (!rows.length) {
+      emptyState.classList.remove("hidden");
+      var big = emptyState.querySelector(".big");
+      if (big) big.textContent = bookings.length ? "Nothing matches" : "No bookings yet";
+      return;
+    }
+    emptyState.classList.add("hidden");
+    rows.forEach(function (b) { bookingsList.appendChild(renderCard(b)); });
+  }
+
+  function renderCard(b) {
+    var card = el("article", "booking" + (b.status === "new" ? " is-new" : ""));
+
+    /* top row: reference + received time + status pill */
+    var top = el("div", "b-top");
+    var left = el("div");
+    left.appendChild(el("span", "b-ref", b.reference || "—"));
+    left.appendChild(document.createTextNode("   "));
+    left.appendChild(el("span", "b-subm", "Received: " + AL.util.fmtSLDateTime(b.created_at) + " (SL)"));
+    var pill = el("span", "pill st-" + (b.status || "new"), STATUS_LABEL[b.status] || b.status || "New");
+    top.appendChild(left); top.appendChild(pill);
+    card.appendChild(top);
+
+    /* name */
+    card.appendChild(el("div", "b-name", b.customer_name || "—"));
+
+    /* detail grid */
+    var grid = el("div", "b-grid");
+    function row(k, v) {
+      if (!v) return;
+      var d = el("div");
+      d.appendChild(el("span", "k", k + ":"));
+      d.appendChild(document.createTextNode(" " + v));
+      grid.appendChild(d);
+    }
+    row("Phone", b.phone);
+    row("Vehicle", b.vehicle_model);
+    row("Plate", b.plate_number);
+    card.appendChild(grid);
+
+    /* preferred time highlight */
+    var pref = el("div", "pref");
+    pref.appendChild(document.createTextNode("Customer enna puluwan welawa: "));
+    pref.appendChild(el("b", null, prefDisplay(b)));
+    card.appendChild(pref);
+
+    /* services */
+    if (b.services && b.services.length) {
+      var tags = el("div", "tags");
+      b.services.forEach(function (s) { tags.appendChild(el("span", "tag", s)); });
+      card.appendChild(tags);
+    }
+
+    /* work details */
+    if (b.work_details) card.appendChild(el("div", "work", b.work_details));
+
+    /* photos */
+    var urls = (b.photo_urls || []).map(safePhotoSrc).filter(Boolean);
+    if (urls.length) {
+      var ph = el("div", "photos");
+      urls.forEach(function (u) {
+        var im = el("img");
+        im.src = u; im.alt = "Vehicle photo from customer"; im.loading = "lazy";
+        im.addEventListener("click", function () { openLightbox(u); });
+        ph.appendChild(im);
+      });
+      card.appendChild(ph);
+    }
+
+    /* actions */
+    var actions = el("div", "b-actions");
+
+    var sel = el("select");
+    sel.setAttribute("aria-label", "Booking status");
+    Object.keys(STATUS_LABEL).forEach(function (v) {
+      var o = el("option", null, STATUS_LABEL[v]);
+      o.value = v;
+      if (v === b.status) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", async function () {
+      var prev = b.status;
+      sel.disabled = true;
+      try {
+        await AL.updateStatus(b, sel.value);
+        b.status = sel.value;
+        renderBookings();
+      } catch (err) {
+        sel.value = prev; sel.disabled = false;
+        showDashError(err.message || "Status update fail una.");
+      }
+    });
+    actions.appendChild(sel);
+
+    if (b.phone) {
+      var call = el("a", "btn btn-sm", "Call");
+      call.href = AL.util.telHref(b.phone);
+      actions.appendChild(call);
+      var wa = el("a", "btn btn-sm btn-green", "WhatsApp");
+      wa.href = AL.util.waLink(b.phone,
+        "Hello " + (b.customer_name || "") + ", mama AUTO LEGEND eken. Oyage booking eka (" +
+        (b.reference || "") + ") labuna. Preferred time: " + prefDisplay(b) + ".");
+      wa.target = "_blank"; wa.rel = "noopener";
+      actions.appendChild(wa);
+    }
+
+    actions.appendChild(el("span", "spacer"));
+
+    var del = el("button", "btn btn-sm btn-danger", "Delete");
+    del.type = "button";
+    del.addEventListener("click", async function () {
+      if (!window.confirm("Delete booking " + (b.reference || "") + "? Meeka ආපසු ගන්න බෑ.")) return;
+      del.disabled = true;
+      try {
+        await AL.deleteBooking(b);
+        bookings = bookings.filter(function (x) { return x.id !== b.id; });
+        renderBookings();
+      } catch (err) {
+        del.disabled = false;
+        showDashError(err.message || "Delete fail una.");
+      }
+    });
+    actions.appendChild(del);
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  /* ---------- lightbox ---------- */
+  var lightbox = $("lightbox"), lightboxImg = $("lightboxImg");
+  function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add("show"); }
+  function closeLightbox() { lightbox.classList.remove("show"); lightboxImg.src = ""; }
+  $("lightboxClose").addEventListener("click", function (e) { e.stopPropagation(); closeLightbox(); });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+
+  /* ---------- init ---------- */
+  if (AL.hasAdminSession()) showDash();
+
+  /* live mode: quietly refresh every 60s so new bookings appear */
+  if (!AL.isDemo) setInterval(function () {
+    if (!dashView.classList.contains("hidden")) loadBookings();
+  }, 60000);
+})();
