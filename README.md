@@ -198,3 +198,9 @@ customer phone number directly on a booking card.
 
 Status meanings: `New` (aluth booking) -> `Called` (shop eken call kala) ->
 `Confirmed` (welawa confirm una) -> `Done` (weda iwara) / `Cancelled`.
+
+## Work showcase (photo + details)
+
+- The customer page shows a **Our Work** section (photo, title, details, WhatsApp share button). Customers need no password.
+- Admin Only login → **Work showcase** box: add / edit / delete items (photo auto-compressed, max 12).
+- Changes save on the device you edit from. To publish them for all customers, click **Export for publishing**, then replace `js/showcase-published.js` in the repo (the page loads it automatically; without it the defaults show).

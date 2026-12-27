@@ -276,6 +276,23 @@
         <a class="btn btn-sm btn-green" id="shareWaAdmin" href="https://wa.me/" target="_blank" rel="noopener">Share booking link</a>
         <button type="button" class="btn btn-sm" id="logoutBtn">Logout</button>
       </div>
+      <div class="sc-admin" id="showcaseAdmin">
+        <h3>Work showcase <span class="small muted">(photo + details shown on the customer page)</span></h3>
+        <div class="sc-form">
+          <div class="field"><label for="scTitle">Title</label><input id="scTitle" maxlength="70" placeholder="e.g. Head unit + speaker upgrade"></div>
+          <div class="field"><label for="scDetails">Details</label><textarea id="scDetails" rows="3" maxlength="300" placeholder="Short details about the work"></textarea></div>
+          <div class="field"><label for="scPhoto">Photo</label><input id="scPhoto" type="file" accept="image/*"></div>
+          <div class="sc-preview" id="scPreview"></div>
+          <div class="sc-actions">
+            <button type="button" class="btn btn-red btn-sm" id="scSave">Add to showcase</button>
+            <button type="button" class="btn btn-sm btn-ghost hidden" id="scCancel">Cancel edit</button>
+            <button type="button" class="btn btn-sm" id="scExport">Export for publishing</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="scReset">Reset to defaults</button>
+          </div>
+          <p class="small muted" id="scMsg"></p>
+        </div>
+        <div class="sc-list" id="showcaseAdminList"></div>
+      </div>
     <section class="clock-card">
       <div>
         <div class="lbl">Sri Lanka time &bull; Asia/Colombo</div>
@@ -321,6 +338,14 @@
     </div>
   </section>
 
+  <section class="showcase" id="showcase">
+    <div class="show-head">
+      <h2>Our <span>Work</span></h2>
+      <p>Recent builds from AUTO LEGEND, Kadawatha.</p>
+    </div>
+    <div class="show-grid" id="showcaseList"></div>
+  </section>
+
   <section class="gallery">
     <h2 data-i18n-html="galleryTitleHtml">The <span>workshop</span></h2>
     <div class="g-grid">
@@ -351,6 +376,7 @@
   <img id="lightboxImg" alt="Vehicle photo enlarged">
 </div>
 <script src="js/admin.js"></script>
+<script src="js/showcase.js"></script>
 <script src="js/protect.js"></script>
 </body>
 </html>

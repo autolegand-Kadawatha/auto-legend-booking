@@ -177,3 +177,30 @@ body.screen-blur main,body.screen-blur .topbar,body.screen-blur footer{filter:bl
 .admin-dash-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:8px}
 @media(max-width:560px){.admin-top-btn{display:none}}
 @media(min-width:640px){.admin-only-card{padding:30px 28px}}
+
+/* ---------- Work showcase ---------- */
+.showcase{margin-top:30px}
+.show-head h2{font-size:26px}
+.show-head h2 span{color:var(--red2)}
+.show-head p{color:var(--muted);font-size:13px;margin-top:2px}
+.show-grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:640px){.show-grid{grid-template-columns:repeat(2,1fr)}}
+.show-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.show-photo{aspect-ratio:4/3;background:#000}
+.show-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.show-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.show-body h3{font-size:18px;overflow-wrap:anywhere}
+.show-body p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.show-wa{align-self:flex-start;margin-top:auto}
+.sc-admin{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.sc-admin h3{font-size:17px;margin-bottom:12px}
+.sc-form textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.sc-preview img{width:120px;height:90px;object-fit:cover;border-radius:10px;margin-top:8px}
+.sc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sc-list{display:grid;gap:8px;margin-top:10px}
+.sc-row{display:grid;grid-template-columns:56px 1fr auto auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.sc-row img{width:56px;height:44px;object-fit:cover;border-radius:8px}
+.sc-row-txt{min-width:0;display:flex;flex-direction:column}
+.sc-row-txt strong{overflow-wrap:anywhere;font-size:14px}
+.sc-row-txt span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+@media(max-width:480px){.sc-row{grid-template-columns:48px 1fr}.sc-row .btn{grid-column:span 1}}
