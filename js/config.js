@@ -1,14 +1,19 @@
 /* AUTO LEGEND booking - site configuration
  *
- * LIVE (no server rent): fill the two Supabase values below.
- * Until they are filled, the site runs in DEMO mode and bookings are
- * stored only in the visitor's own browser (localStorage). That is for
- * testing the design/admin panel on one device only - connect Supabase
- * before printing the QR code (see README.md).
+ * FINAL GitHub-only mode (default): submissionMode "whatsapp".
+ * The customer form opens WhatsApp to the shop number with the full
+ * booking message ready to send (photos are attached in the chat).
+ * No server/database needed. The shop WhatsApp chat is the record -
+ * keep about a month of chats, then archive/delete older ones.
+ *
+ * Optional upgrade: fill the two Supabase values below and the site
+ * automatically switches to database mode (bookings + photos stored
+ * centrally, real admin login). See README.md.
  */
 window.AL_CONFIG = {
   supabaseUrl: "",        // e.g. "https://abcd1234.supabase.co"
   supabaseAnonKey: "",    // Settings > API > anon public key
+  submissionMode: "whatsapp", // "whatsapp" = final GitHub-only mode (see above)
 
   // DEMO MODE ONLY: SHA-256 of the temporary admin password.
   // (When Supabase is connected, admin login uses Supabase Auth instead

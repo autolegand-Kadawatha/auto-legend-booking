@@ -3,9 +3,10 @@
  * Two modes, decided by js/config.js:
  *  - Supabase connected (live): bookings + photos stored in Supabase
  *    (free tier, no server). Admin login uses Supabase Auth.
- *  - Demo mode (no Supabase keys yet): bookings stored in this browser's
- *    localStorage only, so the design + admin panel can be tested on
- *    one device. Local demo is NOT used for real customers.
+ *  - WhatsApp mode (final GitHub-only): submissionMode "whatsapp" and
+ *    no Supabase keys. The form opens WhatsApp to the shop with the
+ *    booking message; a copy is also kept in this browser localStorage
+ *    so the admin panel can show same-device submissions and tests.
  */
 (function () {
   var cfg = window.AL_CONFIG || {};
@@ -13,6 +14,7 @@
   var SB = (cfg.supabaseUrl || "").replace(/\/$/, "");
   var hasSupabase = !!(SB && cfg.supabaseAnonKey);
   var isDemo = !hasSupabase;
+  var isWhatsApp = !hasSupabase && cfg.submissionMode === "whatsapp";
 
   var LS_KEY = "al_bookings_v1";
   var SS_TOKEN = "al_sb_access";
@@ -187,7 +189,7 @@
   }
 
   window.AL = {
-    cfg: cfg, shop: shop, isDemo: isDemo,
+    cfg: cfg, shop: shop, isDemo: isDemo, isWhatsApp: isWhatsApp,
     createBooking: createBooking,
     hasAdminSession: hasAdminSession,
     adminLogin: adminLogin,

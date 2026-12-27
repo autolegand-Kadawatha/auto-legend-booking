@@ -21,6 +21,26 @@ karanne. Supabase free tier eka me shop ekata athi — rent ekak nehe.
 
 ---
 
+## Final mode (GitHub only, no Supabase needed)
+
+`js/config.js` ships with `submissionMode: "whatsapp"` — this is the final
+mode (the Supabase diagram above is the optional upgrade path):
+
+- Customer fills the form and taps **Send booking**.
+- WhatsApp opens with the full booking message addressed to the shop
+  number (076 527 6052). The customer presses **Send** in WhatsApp.
+- Vehicle/bill photos cannot travel inside a wa.me link, so the customer
+  attaches them in that same WhatsApp chat (the message says how many).
+- The shop WhatsApp chat is the record. Keep about a month of chats,
+  then archive/delete older ones. No database, no server rent.
+- A copy of same-device submissions is also kept in browser
+  localStorage so the admin panel can show tests / same-device bookings.
+  Real customer bookings arrive on WhatsApp.
+
+**Optional later upgrade:** fill `supabaseUrl` + `supabaseAnonKey` in
+`js/config.js` (see "Connect Supabase" below) and the site automatically
+switches to central database mode with real admin login.
+
 ## Customer flow (QR eken enawa)
 
 1. Customer invoice eke thiyena QR eka scan karanawa -> `index.html`

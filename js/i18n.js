@@ -18,7 +18,7 @@
     openUntil: { en: "Open until 7:00 PM", si: "රාත්‍රී 7:00 දක්වා විවෘතයි" },
     formTitleHtml: { en: "Book your <span>visit</span>", si: "ඔබේ <span>visit</span> එක book කරන්න" },
     formIntro: { en: "Send your details and vehicle photos. We will call you to confirm a convenient time.", si: "ඔබේ විස්තර සහ වාහනයේ ඡායාරූප එවන්න. අපි ඒවා බලා අමතා ඔබට පහසු වෙලාවක් තහවුරු කරන්නෙමු." },
-    demoNote: { en: "Demo mode: this is a test, so details are saved only on this device. Once Supabase is connected, bookings go straight to the shop.", si: "Demo mode: මෙය පරීක්ෂණයකි, එබැවින් විස්තර සුරැකෙන්නේ මෙම device එකේ පමණි. Supabase සම්බන්ධ කළ පසු bookings සෘජුවම shop එකට යනු ඇත." },
+    demoNote: { en: "Your booking will open in WhatsApp to the shop — press Send there to finish, and attach your photos in that chat.", si: "ඔබේ booking එක shop එකට WhatsApp එකෙන් විවෘත වේ — එහි Send ඔබා අවසන් කරන්න, ඡායාරූප එම chat එකටම එක් කරන්න." },
     sec1: { en: "Your details", si: "ඔබේ විස්තර" },
     sec2: { en: "Your vehicle", si: "ඔබේ වාහනය" },
     sec3: { en: "Preferred time to come", si: "එන්න ඔබට පහසු වෙලාව" },
@@ -109,7 +109,9 @@
     errComplaint: { en: "Please tell us your complaint for this warranty claim.", si: "කරුණාකර මෙම warranty claim එකේ පැමිණිල්ල කියන්න." },
     errMaxBill: { en: "Maximum {max} bill photos. Remove a photo first.", si: "උපරිම bill ඡායාරූප {max}ක් පමණි. මුලින්ම එකක් ඉවත් කරන්න." },
     shareWa: { en: "Share on WhatsApp", si: "WhatsApp එකෙන් share කරන්න" },
-    shareMsg: { en: "Book your AUTO LEGEND visit here:", si: "ඔබේ AUTO LEGEND visit එක මෙතැනින් book කරන්න:" }
+    shareMsg: { en: "Book your AUTO LEGEND visit here:", si: "ඔබේ AUTO LEGEND visit එක මෙතැනින් book කරන්න:" },
+    waBookingMsg: { en: "New booking from AUTO LEGEND website ({ref})\nType: {type}\nName: {name}\nPhone: {phone}\nVehicle: {vehicle}\nPlate: {plate}\nPreferred: {date} {time}\nServices: {services}\nWork: {work}\nComplaint: {complaint}\nVehicle photos: {vehiclePhotos} (please attach in this chat)\nBill photos: {billPhotos} (please attach in this chat)", si: "AUTO LEGEND website එකෙන් අලුත් booking එකක් ({ref})\nවර්ගය: {type}\nනම: {name}\nදුරකථනය: {phone}\nවාහනය: {vehicle}\nඅංක තහඩුව: {plate}\nකැමති වෙලාව: {date} {time}\nසේවා: {services}\nවැඩේ: {work}\nපැමිණිල්ල: {complaint}\nවාහන ඡායාරූප: {vehiclePhotos} (මේ chat එකේ එක් කරන්න)\nBill ඡායාරූප: {billPhotos} (මේ chat එකේ එක් කරන්න)" },
+    successSubWa: { en: "WhatsApp should have opened with your booking message — press Send there to finish, and attach your photos in that chat. We will call you to confirm your time.", si: "ඔබේ booking පණිවිඩය සමඟ WhatsApp එක විවෘත වී තිබිය යුතුය — එහි Send ඔබා අවසන් කරන්න, ඡායාරූප එම chat එකටම එක් කරන්න. ඔබේ වෙලාව තහවුරු කිරීමට අපි ඔබට අමතන්නෙමු." }
   };
 
   var LS_LANG = "al_lang";

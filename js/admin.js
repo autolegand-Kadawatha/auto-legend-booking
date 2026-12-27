@@ -37,7 +37,9 @@
     $("loginEmail").required = true;
   } else {
     $("loginHint").textContent = "Demo mode: enter the temporary password given to the shop owner.";
-    $("modeNote").textContent = "Demo mode: bookings are saved only in this browser. Connect Supabase for live use (see README).";
+    $("modeNote").textContent = AL.isWhatsApp
+      ? "Bookings arrive on the shop WhatsApp. This panel shows bookings submitted from this device only."
+      : "Demo mode: bookings are saved only in this browser. Connect Supabase for live use (see README).";
   }
 
   function showLogin(msg) {
