@@ -198,6 +198,42 @@
   });
   syncRequestType();
 
+
+  /* ---------- site access password gate ---------- */
+  var accessGate = $("accessGate");
+  var accessForm = $("accessForm");
+  var ACCESS_SS = "al_site_access";
+  function hasSiteAccess() {
+    try { return sessionStorage.getItem(ACCESS_SS) === "1"; } catch (e) { return false; }
+  }
+  if (accessGate && AL.cfg.siteAccessPasswordHash && !hasSiteAccess()) {
+    accessGate.classList.remove("hidden");
+  }
+  if (accessForm) {
+    accessForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var errBox = $("accessError");
+      errBox.classList.remove("show"); errBox.textContent = "";
+      var input = $("accessPassword");
+      try {
+        var h = await AL.util.sha256Hex(input.value || "");
+        if (h === (AL.cfg.siteAccessPasswordHash || "").toLowerCase()) {
+          try { sessionStorage.setItem(ACCESS_SS, "1"); } catch (ignored) {}
+          accessGate.classList.add("hidden");
+          $("customerName").focus();
+        } else {
+          errBox.textContent = t("errAccess");
+          errBox.classList.add("show");
+          input.value = "";
+          input.focus();
+        }
+      } catch (err2) {
+        errBox.textContent = err2.message;
+        errBox.classList.add("show");
+      }
+    });
+  }
+
   /* ---------- submit ---------- */
   function showError(msg) {
     errorBox.textContent = msg;

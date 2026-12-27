@@ -208,7 +208,8 @@
       fmtSLDateTime: fmtSLDateTime,
       slDateString: slDateString,
       isTodaySL: isTodaySL,
-      genReference: genReference
+      genReference: genReference,
+      sha256Hex: sha256Hex
     }
   };
 })();

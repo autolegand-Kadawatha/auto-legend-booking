@@ -27,6 +27,25 @@
 <noscript><style>.lang-gate{display:none !important}</style></noscript>
 
 
+
+<div class="access-gate hidden" id="accessGate" role="dialog" aria-modal="true" aria-label="Enter access password">
+  <div class="access-card">
+    <img class="gate-logo" src="assets/auto-legend-logo.png" alt="AUTO LEGEND — Beyond the Drive">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff242b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:4px auto 6px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <h2 data-i18n="accessTitle">Enter access password</h2>
+    <p class="access-sub" data-i18n="accessSub">Enter the password from your invoice to continue.</p>
+    <form id="accessForm" novalidate>
+      <div class="error-box" id="accessError" role="alert"></div>
+      <div class="field" style="text-align:left">
+        <label for="accessPassword" data-i18n="accessLabel">Access password</label>
+        <input id="accessPassword" type="password" autocomplete="off" data-i18n-ph="accessPh" placeholder="Your access password">
+      </div>
+      <button type="submit" class="btn btn-red access-btn" data-i18n="accessContinue">Continue</button>
+    </form>
+    <p class="gate-shop"><span data-i18n="accessHelp">Don't have the password?</span> <a href="tel:+94765276052" style="color:#ddd">076 527 6052</a></p>
+  </div>
+</div>
+
 <header class="topbar">
   <div class="wrap topbar-in">
     <a href="https://www.autolegendsl.com/" aria-label="AUTO LEGEND website">

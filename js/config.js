@@ -20,6 +20,12 @@ window.AL_CONFIG = {
   //  and this value is not used.) To change it, run README instructions.
   demoPasswordHash: "e372a3023ed872de52f272281368c167806d03f3c919b58278792649fef83634",
 
+  // SITE ACCESS password (customers) - SHA-256 hash only, never the plain
+  // password. Customers enter this password (printed by the shop on the
+  // invoice next to the QR) before the booking form opens. Default value
+  // was given to the shop owner by chat. Change it (README command).
+  siteAccessPasswordHash: "9b19bf03536abac200d7aea500465109a8f1128524998806fe2032bd7213a826",
+
   shop: {
     phoneDisplay: "076 527 6052",
     phoneIntl: "94765276052",          // country code + number, no "+"

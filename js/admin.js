@@ -52,6 +52,7 @@
     loginView.classList.add("hidden");
     dashView.classList.remove("hidden");
     loadBookings();
+    armIdleLock();
   }
 
   loginForm.addEventListener("submit", async function (e) {
@@ -314,6 +315,21 @@
   $("lightboxClose").addEventListener("click", function (e) { e.stopPropagation(); closeLightbox(); });
   lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+
+  /* ---------- idle lock (shared-device privacy) ---------- */
+  var idleTimer = null;
+  function armIdleLock() {
+    if (idleTimer) clearTimeout(idleTimer);
+    if (!AL.hasAdminSession()) return;
+    idleTimer = setTimeout(function () {
+      AL.adminLogout();
+      bookings = [];
+      showLogin("Session locked for privacy. Please log in again.");
+    }, 5 * 60 * 1000);
+  }
+  ["mousedown", "keydown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, armIdleLock, { passive: true });
+  });
 
   /* ---------- init ---------- */
   if (AL.hasAdminSession()) showDash();

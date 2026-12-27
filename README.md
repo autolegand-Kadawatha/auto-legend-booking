@@ -41,6 +41,26 @@ mode (the Supabase diagram above is the optional upgrade path):
 `js/config.js` (see "Connect Supabase" below) and the site automatically
 switches to central database mode with real admin login.
 
+## Access password + privacy
+
+- After choosing a language, customers must enter the **site access
+  password** before the booking form opens. The shop prints/gives this
+  password to its own customers only (e.g. on the invoice next to the QR).
+  Only its SHA-256 hash lives in `js/config.js` (`siteAccessPasswordHash`);
+  the plain password is known only to the shop owner. Change it with:
+
+  ```bash
+  python3 -c "import hashlib; print(hashlib.sha256('NEW_PASSWORD'.encode()).hexdigest())"
+  ```
+
+  Paste the result into `siteAccessPasswordHash`, commit and push.
+- One customer's typed booking is sent only to the shop WhatsApp; the form
+  starts blank for the next person. The admin panel needs its own login
+  and **auto-locks after 5 minutes** of inactivity on a shared device.
+- Honest limit: on a static GitHub Pages site this password is a casual
+  access deterrent, not server-side security (page-source tampering can
+  bypass any static gate). For hard security use Supabase database mode.
+
 ## Customer flow (QR eken enawa)
 
 1. Customer invoice eke thiyena QR eka scan karanawa -> `index.html`
