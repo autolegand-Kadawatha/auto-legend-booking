@@ -80,12 +80,14 @@
   }
 
   /* ---------------- public API ---------------- */
-  async function createBooking(meta, photos) {
+  async function createBooking(meta, photos, billPhotos) {
     photos = photos || [];
+    billPhotos = billPhotos || [];
     if (isDemo) {
       var b = Object.assign({}, meta, {
         id: meta.reference + "-" + Date.now(),
         photo_urls: photos.map(function (p) { return p.dataUrl; }).filter(Boolean),
+        bill_photo_urls: billPhotos.map(function (p) { return p.dataUrl; }).filter(Boolean),
         status: "new",
         created_at: new Date().toISOString()
       });
@@ -94,7 +96,9 @@
     }
     var urls = [];
     for (var i = 0; i < photos.length; i++) urls.push(await sbUploadPhoto(meta.reference, i, photos[i].blob));
-    var row = Object.assign({}, meta, { photo_urls: urls, status: "new" });
+    var billUrls = [];
+    for (var j = 0; j < billPhotos.length; j++) billUrls.push(await sbUploadPhoto(meta.reference, "bill" + j, billPhotos[j].blob));
+    var row = Object.assign({}, meta, { photo_urls: urls, bill_photo_urls: billUrls, status: "new" });
     var res = await fetch(SB + "/rest/v1/bookings", {
       method: "POST",
       headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),

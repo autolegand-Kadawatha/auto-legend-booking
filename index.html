@@ -12,6 +12,20 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="lang-gate" id="langGate" role="dialog" aria-modal="true" aria-label="Select your language / ඔබේ භාෂාව තෝරන්න">
+  <div class="lang-gate-card">
+    <img class="gate-logo" src="assets/auto-legend-logo.png" alt="AUTO LEGEND — Beyond the Drive">
+    <div class="gate-title">Select your language &middot; ඔබේ භාෂාව තෝරන්න</div>
+    <p class="gate-sub">Tap a language to continue &middot; භාෂාවක් තෝරා ඉදිරියට යන්න</p>
+    <div class="gate-btns">
+      <button type="button" id="langGateEn" class="gate-btn">English<span>Continue in English</span></button>
+      <button type="button" id="langGateSi" class="gate-btn">සිංහල<span>සිංහලෙන් ඉදිරියට යන්න</span></button>
+    </div>
+    <p class="gate-shop">AUTO LEGEND &bull; Kirillawala, Kadawatha &bull; 076 527 6052</p>
+  </div>
+</div>
+<noscript><style>.lang-gate{display:none !important}</style></noscript>
+
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -54,6 +68,34 @@
       <h2 data-i18n-html="formTitleHtml">Book your <span>visit</span></h2>
       <p data-i18n="formIntro">Send your details and vehicle photos. We will call you to confirm a convenient time.</p>
       <div class="demo-note" id="demoNote" data-i18n="demoNote">Demo mode: this is a test, so details are saved only on this device. Once Supabase is connected, bookings go straight to the shop.</div>
+    </div>
+
+    <div class="type-card">
+      <h3 class="f-title" data-i18n="requestTypeTitle">What is this about?</h3>
+      <div class="type-options">
+        <label class="type-opt"><input type="radio" name="request_type" value="new_work" checked> <span><span data-i18n="typeNewWork">New work / Other service</span><small data-i18n="typeNewWorkSub">I need a new service or installation</small></span></label>
+        <label class="type-opt"><input type="radio" name="request_type" value="warranty_claim"> <span><span data-i18n="typeWarranty">Warranty claim</span><small data-i18n="typeWarrantySub">Something we installed is not working properly</small></span></label>
+      </div>
+      <div class="warranty-panel" id="warrantyPanel" hidden>
+        <div class="field">
+          <label for="complaint" data-i18n="complaintLabel">Your complaint *</label>
+          <textarea id="complaint" rows="3" data-i18n-ph="complaintPh" placeholder="e.g. The right speaker stopped working two weeks after installation."></textarea>
+        </div>
+        <div class="photo-upload" style="margin-top:16px">
+          <label class="dropzone" id="billDropzone" for="billPhotoInput">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff242b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span class="dz-t" data-i18n="billAdd">Add bill photo</span>
+            <span class="dz-s" data-i18n="optionalWord">Optional</span>
+          </label>
+          <div class="photo-note">
+            <p style="font-size:14px;font-weight:700" data-i18n="billTitle">Bill / invoice photo</p>
+            <p class="hint" style="margin-top:2px" data-i18n="billNote">Please add a photo of the bill/invoice we gave you. (optional)</p>
+            <div class="hint" id="billPhotoCount"></div>
+          </div>
+        </div>
+        <input type="file" id="billPhotoInput" accept="image/*" multiple hidden>
+        <div class="photo-grid" id="billPhotoPreview"></div>
+      </div>
     </div>
 
     <fieldset>
@@ -183,6 +225,7 @@
     <p class="sub" data-i18n="successSub">Thank you! Your details have been received. We will call you to confirm your time.</p>
     <div><span class="ref-code" id="sumRef">AL-------</span></div>
     <dl class="sum-box">
+      <div><dt data-i18n="sumType">Type</dt><dd id="sumType">—</dd></div>
       <div><dt data-i18n="sumName">Name</dt><dd id="sumName">—</dd></div>
       <div><dt data-i18n="sumVehicle">Vehicle</dt><dd id="sumVehicle">—</dd></div>
       <div><dt data-i18n="sumPreferred">Preferred</dt><dd id="sumWhen">—</dd></div>

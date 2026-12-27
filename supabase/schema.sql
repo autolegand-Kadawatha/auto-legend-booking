@@ -21,8 +21,16 @@ create table if not exists public.bookings (
   photo_urls      text[] not null default '{}',
   status          text not null default 'new'
                   check (status in ('new','called','confirmed','done','cancelled')),
+  request_type    text not null default 'new_work' check (request_type in ('new_work','warranty_claim')),
+  complaint       text,
+  bill_photo_urls text[] not null default '{}',
   created_at      timestamptz not null default now()
 );
+
+-- if you already ran an older version of this file, add the new columns:
+alter table public.bookings add column if not exists request_type text not null default 'new_work';
+alter table public.bookings add column if not exists complaint text;
+alter table public.bookings add column if not exists bill_photo_urls text[] not null default '{}';
 
 -- 2) Row Level Security -------------------------------------------------
 -- Visitors (anon) can ONLY insert a booking. Only the signed-in admin

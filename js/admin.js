@@ -9,6 +9,7 @@
   var bookings = [];
 
   var STATUS_LABEL = { new: "New", called: "Called", confirmed: "Confirmed", done: "Done", cancelled: "Cancelled" };
+  var TYPE_LABEL = { new_work: "New work", warranty_claim: "Warranty claim" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -121,7 +122,7 @@
     var rows = bookings.filter(function (b) {
       if (sf !== "all" && b.status !== sf) return false;
       if (!q) return true;
-      var hay = [b.reference, b.customer_name, b.phone, b.vehicle_brand, b.vehicle_model, b.vehicle_year, b.plate_number, b.work_details]
+      var hay = [b.reference, b.customer_name, b.phone, b.vehicle_brand, b.vehicle_model, b.vehicle_year, b.plate_number, b.request_type, b.complaint, b.work_details]
         .join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
     });
@@ -148,7 +149,8 @@
     left.appendChild(document.createTextNode("   "));
     left.appendChild(el("span", "b-subm", "Received: " + AL.util.fmtSLDateTime(b.created_at) + " (SL)"));
     var pill = el("span", "pill st-" + (b.status || "new"), STATUS_LABEL[b.status] || b.status || "New");
-    top.appendChild(left); top.appendChild(pill);
+    var typePill = el("span", "pill type-" + (b.request_type || "new_work"), TYPE_LABEL[b.request_type] || "New work");
+    top.appendChild(left); top.appendChild(typePill); top.appendChild(pill);
     card.appendChild(top);
 
     /* name */
@@ -186,18 +188,33 @@
     /* work details */
     if (b.work_details) card.appendChild(el("div", "work", b.work_details));
 
-    /* photos */
-    var urls = (b.photo_urls || []).map(safePhotoSrc).filter(Boolean);
-    if (urls.length) {
+    if (b.complaint) {
+      var compLabel = el("div", "small muted", "Customer complaint:");
+      compLabel.style.marginTop = "12px";
+      compLabel.style.fontWeight = "700";
+      card.appendChild(compLabel);
+      card.appendChild(el("div", "work", b.complaint));
+    }
+
+    /* photos: bill photos (warranty) first, then vehicle photos */
+    function appendPhotos(list, label) {
+      var safe = (list || []).map(safePhotoSrc).filter(Boolean);
+      if (!safe.length) return;
+      var lbl = el("div", "small muted", label);
+      lbl.style.marginTop = "12px";
+      lbl.style.fontWeight = "700";
+      card.appendChild(lbl);
       var ph = el("div", "photos");
-      urls.forEach(function (u) {
+      safe.forEach(function (u) {
         var im = el("img");
-        im.src = u; im.alt = "Vehicle photo from customer"; im.loading = "lazy";
+        im.src = u; im.alt = label; im.loading = "lazy";
         im.addEventListener("click", function () { openLightbox(u); });
         ph.appendChild(im);
       });
       card.appendChild(ph);
     }
+    appendPhotos(b.bill_photo_urls, "Bill / invoice photos:");
+    appendPhotos(b.photo_urls, "Vehicle photos:");
 
     /* actions */
     var actions = el("div", "b-actions");
@@ -231,7 +248,7 @@
       var wa = el("a", "btn btn-sm btn-green", "WhatsApp");
       wa.href = AL.util.waLink(b.phone,
         "Hello " + (b.customer_name || "") + ", this is AUTO LEGEND. We received your booking (" +
-        (b.reference || "") + "). Preferred time: " + prefDisplay(b) + ".");
+        (b.reference || "") + "). Preferred time: " + prefDisplay(b) + ". Type: " + (TYPE_LABEL[b.request_type] || "New work") + ".");
       wa.target = "_blank"; wa.rel = "noopener";
       actions.appendChild(wa);
     }

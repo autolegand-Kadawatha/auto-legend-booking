@@ -127,6 +127,76 @@
     dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("drag"); });
   });
   dropzone.addEventListener("drop", function (e) { addFiles(e.dataTransfer.files); });
+  /* ---------- bill photos (warranty claims) ---------- */
+  var billPhotoInput = $("billPhotoInput");
+  var billPhotoPreview = $("billPhotoPreview");
+  var billPhotoCount = $("billPhotoCount");
+  var billDropzone = $("billDropzone");
+  var billPhotos = [];
+  var MAX_BILL_PHOTOS = 3;
+
+  function renderBillPhotos() {
+    billPhotoPreview.innerHTML = "";
+    billPhotos.forEach(function (p, idx) {
+      var div = document.createElement("div");
+      div.className = "thumb";
+      var im = document.createElement("img");
+      im.src = p.dataUrl; im.alt = "Bill photo " + (idx + 1);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rm"; btn.textContent = "×";
+      btn.setAttribute("aria-label", "Remove bill photo");
+      btn.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        billPhotos.splice(idx, 1); renderBillPhotos();
+      });
+      div.appendChild(im); div.appendChild(btn);
+      billPhotoPreview.appendChild(div);
+    });
+    billPhotoCount.textContent = billPhotos.length
+      ? t("billAttached", { n: billPhotos.length })
+      : "";
+  }
+
+  async function addBillFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    var images = files.filter(function (f) {
+      return f.type.indexOf("image/") === 0 || /\.(heic|heif)$/i.test(f.name);
+    });
+    if (files.length && !images.length) { showError(t("errPhotosOnly")); return; }
+    if (billPhotos.length + images.length > MAX_BILL_PHOTOS) {
+      showError(t("errMaxBill", { max: MAX_BILL_PHOTOS }));
+      images = images.slice(0, MAX_BILL_PHOTOS - billPhotos.length);
+    }
+    for (var i = 0; i < images.length; i++) {
+      try { billPhotos.push(await compressImage(images[i])); }
+      catch (e) { showError(e.message); }
+    }
+    renderBillPhotos();
+  }
+
+  billPhotoInput.addEventListener("change", function () { addBillFiles(billPhotoInput.files); billPhotoInput.value = ""; });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    billDropzone.addEventListener(ev, function (e) { e.preventDefault(); billDropzone.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    billDropzone.addEventListener(ev, function (e) { e.preventDefault(); billDropzone.classList.remove("drag"); });
+  });
+  billDropzone.addEventListener("drop", function (e) { addBillFiles(e.dataTransfer.files); });
+
+
+  /* ---------- request type toggle (new work / warranty claim) ---------- */
+  var warrantyPanel = $("warrantyPanel");
+  function currentRequestType() {
+    var sel = document.querySelector('input[name="request_type"]:checked');
+    return sel ? sel.value : "new_work";
+  }
+  function syncRequestType() {
+    warrantyPanel.hidden = currentRequestType() !== "warranty_claim";
+  }
+  document.querySelectorAll('input[name="request_type"]').forEach(function (r) {
+    r.addEventListener("change", syncRequestType);
+  });
+  syncRequestType();
 
   /* ---------- submit ---------- */
   function showError(msg) {
@@ -149,6 +219,9 @@
     var date = $("preferredDate").value;
     var time = $("preferredTime").value;
     var details = $("workDetails").value.trim();
+    var requestType = currentRequestType();
+    var isWarranty = requestType === "warranty_claim";
+    var complaint = isWarranty ? $("complaint").value.trim() : "";
     var services = Array.prototype.map.call(
       document.querySelectorAll("#servicesGroup input:checked"),
       function (c) { return c.value; }
@@ -163,6 +236,7 @@
     if (!date) { showError(t("errDate")); $("preferredDate").focus(); return; }
     if (!services.length) { showError(t("errServices")); return; }
     if (!details) { showError(t("errDetails")); $("workDetails").focus(); return; }
+    if (isWarranty && !complaint) { showError(t("errComplaint")); $("complaint").focus(); return; }
 
     var meta = {
       reference: AL.util.genReference(),
@@ -175,22 +249,25 @@
       preferred_date: date,
       preferred_time: time,
       services: services,
-      work_details: details
+      work_details: details,
+      request_type: requestType,
+      complaint: complaint || null
     };
 
     submitBtn.disabled = true;
     var oldText = submitBtn.textContent;
     submitBtn.textContent = t("sending");
     try {
-      var booking = await AL.createBooking(meta, photos);
+      var booking = await AL.createBooking(meta, photos, isWarranty ? billPhotos : []);
       $("sumRef").textContent = booking.reference;
+      $("sumType").textContent = booking.request_type === "warranty_claim" ? t("typeWarranty") : t("typeNewWork");
       $("sumName").textContent = booking.customer_name;
       $("sumVehicle").textContent = [booking.vehicle_brand, booking.vehicle_model, booking.vehicle_year].filter(Boolean).join(" ") + (booking.plate_number ? " (" + booking.plate_number + ")" : "");
       $("sumWhen").textContent = booking.preferred_date + " · " +
         (booking.preferred_time === "Call to confirm" ? t("callToConfirmShort") : booking.preferred_time);
       $("sumServices").textContent = (booking.services || []).join(", ");
       $("waShopBtn").href = AL.util.waLink(AL.shop.whatsapp,
-        t("waShopMsg", { ref: booking.reference, name: booking.customer_name, vehicle: [booking.vehicle_brand, booking.vehicle_model].filter(Boolean).join(" "), date: booking.preferred_date, time: booking.preferred_time }));
+        t("waShopMsg", { ref: booking.reference, name: booking.customer_name, vehicle: [booking.vehicle_brand, booking.vehicle_model].filter(Boolean).join(" "), date: booking.preferred_date, time: booking.preferred_time, type: booking.request_type === "warranty_claim" ? t("typeWarranty") : t("typeNewWork") }));
 
       form.style.display = "none";
       var success = $("successView");
@@ -207,7 +284,9 @@
   $("newBookingBtn").addEventListener("click", function () {
     form.reset();
     toggleOtherBrand();
+    syncRequestType();
     photos = []; renderPhotos();
+    billPhotos = []; renderBillPhotos();
     if (window.AL) $("preferredDate").min = AL.util.slDateString(new Date());
     $("successView").classList.remove("show");
     form.style.display = "";
@@ -215,5 +294,6 @@
   });
 
   renderPhotos();
-  document.addEventListener("al-lang-changed", function () { renderPhotos(); });
+  renderBillPhotos();
+  document.addEventListener("al-lang-changed", function () { renderPhotos(); renderBillPhotos(); });
 })();

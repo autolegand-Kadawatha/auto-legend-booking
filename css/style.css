@@ -130,3 +130,31 @@ footer a:hover{color:var(--red2)}
 .lang-switch button:hover{color:#fff}
 .lang-switch button.active:hover{color:#fff}
 @media(max-width:560px){.sl-chip{display:none}.topbar .btn-sm{padding:8px 10px;font-size:12px}}
+
+/* ---------- first-screen language gate ---------- */
+.lang-gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:linear-gradient(180deg,rgba(5,5,5,.93),rgba(5,5,5,.97)),url("../assets/hero.jpg") center/cover}
+.lang-gate.hidden{display:none !important}
+.lang-gate-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 26px;width:100%;max-width:460px;text-align:center}
+.gate-logo{height:104px;width:auto;margin:0 auto 14px}
+.gate-title{font-family:Oswald,Arial,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.gate-sub{color:var(--muted);font-size:14px;margin-top:6px}
+.gate-btns{display:grid;gap:12px;margin-top:24px}
+.gate-btn{display:flex;flex-direction:column;gap:3px;align-items:center;border:1.5px solid var(--line);background:var(--panel2);color:var(--white);
+  border-radius:14px;padding:18px 16px;cursor:pointer;font-family:Oswald,Arial,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.04em}
+.gate-btn span{font-family:Inter,Arial,sans-serif;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0}
+.gate-btn:hover{border-color:var(--red2)}
+.gate-btn.active{background:var(--red);border-color:var(--red)}
+.gate-btn.active span{color:#ffd9d9}
+.gate-shop{color:var(--muted);font-size:12px;margin-top:20px}
+
+/* ---------- request type (new work / warranty claim) ---------- */
+.type-card{margin-top:24px;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:20px}
+.type-options{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:560px){.type-options{grid-template-columns:1fr 1fr}}
+.type-opt{display:flex;gap:10px;align-items:center;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:13px 15px;cursor:pointer;font-size:15px;font-weight:700}
+.type-opt input{width:19px;height:19px;accent-color:var(--red);flex:none}
+.type-opt small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.type-opt:has(input:checked){border-color:var(--red2);background:rgba(224,0,0,.12)}
+.warranty-panel{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.warranty-panel[hidden]{display:none}

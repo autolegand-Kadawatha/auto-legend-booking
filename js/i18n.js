@@ -93,7 +93,21 @@
     errDetails: { en: "Please tell us about the work you need.", si: "කරුණාකර ඔබට අවශ්‍ය වැඩේ ගැන කියන්න." },
     errSend: { en: "Could not send your booking. Please try again.", si: "Booking එක යැවීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න." },
     callToConfirmShort: { en: "We will call to confirm", si: "අපි අමතා තහවුරු කරන්නෙමු" },
-    waShopMsg: { en: "Hello AUTO LEGEND, I just sent a booking ({ref}). Name: {name}, Vehicle: {vehicle}, Preferred: {date} {time}.", si: "ආයුබෝවන් AUTO LEGEND, මම booking එකක් යැවුවා ({ref}). නම: {name}, වාහනය: {vehicle}, කැමති වෙලාව: {date} {time}." }
+    waShopMsg: { en: "Hello AUTO LEGEND, I just sent a booking ({ref}). Name: {name}, Vehicle: {vehicle}, Preferred: {date} {time}. Type: {type}.", si: "ආයුබෝවන් AUTO LEGEND, මම booking එකක් යැවුවා ({ref}). නම: {name}, වාහනය: {vehicle}, කැමති වෙලාව: {date} {time}. වර්ගය: {type}." },
+    requestTypeTitle: { en: "What is this about?", si: "මේක කොයි වගේ වැඩක්ද?" },
+    typeNewWork: { en: "New work / Other service", si: "අලුත් වැඩක් / වෙනත් සේවාවක්" },
+    typeNewWorkSub: { en: "I need a new service or installation", si: "මට අලුත් සේවාවක් හෝ installation එකක් අවශ්‍යයි" },
+    typeWarranty: { en: "Warranty claim", si: "Warranty claim එකක්" },
+    typeWarrantySub: { en: "Something we installed is not working properly", si: "අපි සවි කළ දෙයක ගැටළුවක් තිබෙනවා" },
+    billTitle: { en: "Bill / invoice photo", si: "Bill එකේ ඡායාරූපය" },
+    billNote: { en: "Please add a photo of the bill/invoice we gave you. (optional)", si: "අපි දුන් bill එකේ / invoice එකේ ඡායාරූපයක් එක් කරන්න. (අවශ්‍ය නම් පමණක්)" },
+    billAdd: { en: "Add bill photo", si: "Bill photo එක එක් කරන්න" },
+    complaintLabel: { en: "Your complaint *", si: "ඔබේ පැමිණිල්ල *" },
+    complaintPh: { en: "e.g. The right speaker stopped working two weeks after installation.", si: "උදා: සවි කරලා සති දෙකකට පස්සේ දකුණු speaker එක වැඩ කරන්නේ නැහැ." },
+    sumType: { en: "Type", si: "වර්ගය" },
+    billAttached: { en: "{n} bill photo(s) attached — tap Send booking to finish.", si: "{n} bill ඡායාරූපයක් එක් කරන ලදී — අවසන් කිරීමට Send booking ඔබන්න." },
+    errComplaint: { en: "Please tell us your complaint for this warranty claim.", si: "කරුණාකර මෙම warranty claim එකේ පැමිණිල්ල කියන්න." },
+    errMaxBill: { en: "Maximum {max} bill photos. Remove a photo first.", si: "උපරිම bill ඡායාරූප {max}ක් පමණි. මුලින්ම එකක් ඉවත් කරන්න." }
   };
 
   var LS_LANG = "al_lang";
@@ -117,6 +131,15 @@
     var si = document.getElementById("langSi");
     if (en) { en.classList.toggle("active", lang === "en"); en.setAttribute("aria-pressed", lang === "en" ? "true" : "false"); }
     if (si) { si.classList.toggle("active", lang === "si"); si.setAttribute("aria-pressed", lang === "si" ? "true" : "false"); }
+    var gen = document.getElementById("langGateEn");
+    var gsi = document.getElementById("langGateSi");
+    if (gen) gen.classList.toggle("active", lang === "en");
+    if (gsi) gsi.classList.toggle("active", lang === "si");
+  }
+
+  function hideGate() {
+    var gate = document.getElementById("langGate");
+    if (gate) gate.classList.add("hidden");
   }
 
   function apply(next) {
@@ -148,6 +171,12 @@
   var siBtn = document.getElementById("langSi");
   if (enBtn) enBtn.addEventListener("click", function () { apply("en"); });
   if (siBtn) siBtn.addEventListener("click", function () { apply("si"); });
+
+  /* first-screen language gate: pick a language to enter */
+  var gateEn = document.getElementById("langGateEn");
+  var gateSi = document.getElementById("langGateSi");
+  if (gateEn) gateEn.addEventListener("click", function () { apply("en"); hideGate(); });
+  if (gateSi) gateSi.addEventListener("click", function () { apply("si"); hideGate(); });
 
   apply(lang);
 
