@@ -144,6 +144,8 @@
   function hideGate() {
     var gate = document.getElementById("langGate");
     if (gate) gate.classList.add("hidden");
+    var form = document.getElementById("bookingForm");
+    if (form) { try { form.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
   }
 
   function apply(next) {
