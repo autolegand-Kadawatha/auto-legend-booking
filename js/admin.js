@@ -339,7 +339,6 @@
   if (shareWaAdmin) {
     var bookingUrl = window.location.href.split("/admin")[0].split("?")[0].split("#")[0].replace(/index\.html$/, "");
     if (bookingUrl.slice(-1) !== "/") bookingUrl += "/";
-    bookingUrl += "?book=1";
     shareWaAdmin.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, "Book your AUTO LEGEND visit here: " + bookingUrl);
   }
 
@@ -349,6 +348,7 @@
   if (adminWaBtn) {
     var adminUrl = window.location.href.split("/admin")[0].split("?")[0].split("#")[0].replace(/index\.html$/, "");
     if (adminUrl.slice(-1) !== "/") adminUrl += "/";
+    adminUrl += "admin/";
     var staffMsg = "AUTO LEGEND - Admin Panel (Staff Only)\nAdmin link: " + adminUrl + "\nPassword: Legend2026!\nLink එක click කළාම password screen එකට එනවා. Password දාලා තමා panel එකට යන්නේ.";
     adminWaBtn.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, staffMsg);
   }

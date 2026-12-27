@@ -6,9 +6,10 @@
  * No server/database needed. The shop WhatsApp chat is the record -
  * keep about a month of chats, then archive/delete older ones.
  *
- * Two links: the plain site link (no ?book=1) redirects to the admin
- * panel password screen; the QR/customer link (?book=1) opens the
- * customer language gate + booking form. See README "Two links".
+ * Two links: the plain site link (root URL - this is what every QR
+ * code encodes, old and new) opens the customer language gate +
+ * booking form; the staff/admin link is the root URL + "admin/" and
+ * opens the admin panel password screen. See README "Two links".
  *
  * Optional upgrade: fill the two Supabase values below and the site
  * automatically switches to database mode (bookings + photos stored

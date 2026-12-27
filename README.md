@@ -59,10 +59,9 @@ switches to central database mode with real admin login.
   casual-access deterrent, not server-side security. For hard security
   use Supabase database mode.
 
-## Two links (shop link vs QR link)
-- **Shop/admin link:** `https://yohanapple76-bot.github.io/auto-legend-booking/` (plain, **?book=1 nethiwa**) → automaticwa **admin panel password screen** ekata redirect wenawa. Customer kenek me link eka open kalath password illanawa; password nethiwa panel eka penne nehe.
-- **Customer/QR link:** `https://yohanapple76-bot.github.io/auto-legend-booking/?book=1` → language select -> booking form. Shop eke QR codes (`assets/qr-booking.png`, `assets/qr-booking-card.png`) encode karanne me link eka. WhatsApp share buttons walin yawanne me link eka.
-- **WARNING:** parana QR card eke thiyenne plain link eka — dan eka admin password ekata yanne. **Aluth QR card eka print karala parana eka replace karanna.**
+## Two links (customer link vs staff/admin link)
+- **Customer/QR link:** `https://yohanapple76-bot.github.io/auto-legend-booking/` (plain root) -> language select -> booking form. ඕනෑම QR card එකක් (පරණ එකైనත්, අලුත් එකైనත්) scan කළාම මේ customer page එකටම එනවා — password අහන්නේ නෑ. WhatsApp share buttons walin yawanne me link eka. (අලුත් card එකේ තියෙන `?book=1` link එකකුත් වැඩ කරනවා — root page එක param එක නොසලකා customer page එකම පෙන්වනවා.)
+- **Staff/admin link:** `https://yohanapple76-bot.github.io/auto-legend-booking/admin/` -> admin panel password screen. Staffලා bookmark කරගන්න / WhatsApp එකේ save කරගන්න ඕනේ මේ link එක. Admin panel එකේ "Admin link WhatsApp එකට" button එක යවන්නේ මේ link එක (text message එකත් එක්ක).
 
 ## Customer flow (QR eken enawa)
 
@@ -95,7 +94,7 @@ photos, admin panel test karanna witharak meka.
 
 ```bash
 python3 -m http.server 8000
-# browser eken: http://localhost:8000/?book=1   (customer form; plain http://localhost:8000/ admin password ekata yanne)
+# browser eken: http://localhost:8000/          (customer form — QR eken enne meeta)
 # admin panel : http://localhost:8000/admin/    (password: Legend2026!)
 ```
 
