@@ -48,8 +48,8 @@
   <form class="form-card" id="bookingForm" novalidate>
     <div class="form-head">
       <h2>Book your <span>visit</span></h2>
-      <p>ඔබේ විස්තර සහ වාහනයේ photos ටික එවන්න. අපි ඒක බලලා call කරලා වෙලාව confirm කරන්නම්.</p>
-      <div class="demo-note" id="demoNote">Demo mode: මේක test එකක් නිසා විස්තර save වෙන්නේ මේ device එකේ විතරයි. Live එකට Supabase connect කළාට පස්සේ shop එකට කෙලින්ම එනවා.</div>
+      <p>Send your details and vehicle photos. We will call you to confirm a convenient time.</p>
+      <div class="demo-note" id="demoNote">Demo mode: this is a test, so details are saved only on this device. Once Supabase is connected, bookings go straight to the shop.</div>
     </div>
 
     <fieldset>
@@ -62,7 +62,7 @@
         <div class="field">
           <label for="phone">Mobile number (WhatsApp) *</label>
           <input id="phone" name="phone" type="tel" placeholder="07x xxx xxxx" required autocomplete="tel" inputmode="tel">
-          <div class="hint">අපි මේ number එකටම call කරලා වෙලාව confirm කරනවා.</div>
+          <div class="hint">We will call this number to confirm your time.</div>
         </div>
       </div>
     </fieldset>
@@ -73,7 +73,7 @@
         <div class="field">
           <label for="vehicleBrand">Vehicle brand *</label>
           <select id="vehicleBrand" name="vehicle_brand">
-            <option value="" selected>Brand eka thora ganna</option>
+            <option value="" selected>Select vehicle brand</option>
             <option value="Toyota">Toyota</option>
             <option value="Honda">Honda</option>
             <option value="Suzuki">Suzuki</option>
@@ -123,7 +123,7 @@
         <div class="field">
           <label for="preferredTime">Time *</label>
           <select id="preferredTime" name="preferred_time">
-            <option value="Call to confirm" selected>වෙලාවක් දාගන්න — අපි call කරලා confirm කරන්නම්</option>
+            <option value="Call to confirm" selected>Call to confirm a time</option>
           </select>
           <div class="hint">Workshop open until 7:00 PM.</div>
         </div>
@@ -143,24 +143,31 @@
       </div>
       <div class="field" style="margin-top:14px">
         <label for="workDetails">Tell us about the work *</label>
-        <textarea id="workDetails" name="work_details" rows="4" placeholder="e.g. Front speakers දෙකක් දාන්න ඕන, හොඳ bass එකක් එක්ක. Android player එකක් බලන්නත් ඕන." required></textarea>
+        <textarea id="workDetails" name="work_details" rows="4" placeholder="e.g. I need two front speakers with strong bass. I would also like to see an Android player." required></textarea>
       </div>
     </fieldset>
 
     <fieldset>
-      <legend><span class="n">5</span> Vehicle photos</legend>
-      <label class="dropzone" id="dropzone" for="photoInput">
-        <span class="dz-t">Photos තෝරන්න / camera එකෙන් ගන්න</span>
-        <span class="dz-s" style="display:block">Up to 5 photos — front, inside, current audio setup වගේ දේවල් එවන්න. (optional)</span>
-      </label>
+      <legend><span class="n">5</span> Vehicle photos <span style="color:var(--muted);font-size:12px;text-transform:none;letter-spacing:0">(optional)</span></legend>
+      <div class="photo-upload">
+        <label class="dropzone" id="dropzone" for="photoInput">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff242b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span class="dz-t">Add photos</span>
+          <span class="dz-s">Optional</span>
+        </label>
+        <div class="photo-note">
+          <p style="font-size:14px;font-weight:700">Photos are optional</p>
+          <p class="hint" style="margin-top:2px">You can send your booking without photos. If you can, add up to 5 photos of the front, interior, or current audio setup so we can prepare better.</p>
+          <div class="hint" id="photoCount"></div>
+        </div>
+      </div>
       <input type="file" id="photoInput" accept="image/*" multiple hidden>
       <div class="photo-grid" id="photoPreview"></div>
-      <div class="hint" id="photoCount"></div>
     </fieldset>
 
     <div class="error-box" id="errorBox" role="alert"></div>
 
-    <button type="submit" class="btn btn-red submit-btn" id="submitBtn">Booking එක එවන්න</button>
+    <button type="submit" class="btn btn-red submit-btn" id="submitBtn">Send booking</button>
     <p class="privacy">Your details go only to the AUTO LEGEND workshop. No spam — we will call you about this booking only.</p>
   </form>
 
@@ -169,7 +176,7 @@
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff242b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
     </div>
     <h2>Booking received</h2>
-    <p class="sub">ස්තුතියි! ඔබගේ විස්තර අපට ලැබුණා. අපි මේ number එකට call කරලා වෙලාව confirm කරන්නම්.</p>
+    <p class="sub">Thank you! Your details have been received. We will call you to confirm your time.</p>
     <div><span class="ref-code" id="sumRef">AL-------</span></div>
     <dl class="sum-box">
       <div><dt>Name</dt><dd id="sumName">—</dd></div>

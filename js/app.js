@@ -37,6 +37,15 @@
     }
   })();
 
+  /* ---------- brand "Other" free-text toggle ---------- */
+  var brandSelect = $("vehicleBrand");
+  var otherBrandField = $("otherBrandField");
+  function toggleOtherBrand() {
+    otherBrandField.style.display = brandSelect.value === "Other" ? "" : "none";
+  }
+  brandSelect.addEventListener("change", toggleOtherBrand);
+  toggleOtherBrand();
+
   /* ---------- photos: compress, preview, remove ---------- */
   var photoInput = $("photoInput");
   var photoPreview = $("photoPreview");
@@ -58,14 +67,14 @@
         canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
         URL.revokeObjectURL(url);
         canvas.toBlob(function (blob) {
-          if (!blob) { reject(new Error("Photo eka kiyawanna bari una: " + file.name)); return; }
+          if (!blob) { reject(new Error("Could not read photo: " + file.name)); return; }
           var reader = new FileReader();
           reader.onload = function () { resolve({ blob: blob, dataUrl: reader.result, name: file.name }); };
-          reader.onerror = function () { reject(new Error("Photo eka kiyawanna bari una: " + file.name)); };
+          reader.onerror = function () { reject(new Error("Could not read photo: " + file.name)); };
           reader.readAsDataURL(blob);
         }, "image/jpeg", 0.82);
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Photo eka open karanna bari una: " + file.name)); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Could not open photo: " + file.name)); };
       img.src = url;
     });
   }
@@ -88,7 +97,7 @@
       photoPreview.appendChild(div);
     });
     photoCount.textContent = photos.length
-      ? photos.length + " photo(s) attached — submit button eka press karanna."
+      ? photos.length + " photo(s) attached — tap Send booking to finish."
       : "";
   }
 
@@ -97,9 +106,9 @@
     var images = files.filter(function (f) {
       return f.type.indexOf("image/") === 0 || /\.(heic|heif)$/i.test(f.name);
     });
-    if (files.length && !images.length) { showError("Photos witharak upload karanna puluwan."); return; }
+    if (files.length && !images.length) { showError("You can upload photos only."); return; }
     if (photos.length + images.length > MAX_PHOTOS) {
-      showError("Photos 5k witharai. (" + MAX_PHOTOS + " max)");
+      showError("Maximum " + MAX_PHOTOS + " photos. Remove a photo first.");
       images = images.slice(0, MAX_PHOTOS - photos.length);
     }
     for (var i = 0; i < images.length; i++) {
@@ -131,7 +140,10 @@
     hideError();
     var name = $("customerName").value.trim();
     var phone = $("phone").value.trim();
-    var vehicle = $("vehicleModel").value.trim();
+    var brandRaw = $("vehicleBrand").value;
+    var brand = brandRaw === "Other" ? $("otherBrand").value.trim() : brandRaw;
+    var model = $("vehicleModel").value.trim();
+    var year = $("vehicleYear").value.trim();
     var plate = $("plateNumber").value.trim().toUpperCase();
     var date = $("preferredDate").value;
     var time = $("preferredTime").value;
@@ -142,18 +154,22 @@
     );
 
     var phoneDigits = phone.replace(/\D/g, "");
-    if (!name) { showError("Oyage full name eka danna."); $("customerName").focus(); return; }
-    if (phoneDigits.length < 9 || phoneDigits.length > 12) { showError("Hari mobile/WhatsApp number ekak danna (e.g. 071 123 4567)."); $("phone").focus(); return; }
-    if (!vehicle) { showError("Vehicle make & model eka danna (e.g. Toyota Aqua)."); $("vehicleModel").focus(); return; }
-    if (!date) { showError("Enna puluwan date eka danna."); $("preferredDate").focus(); return; }
-    if (!services.length) { showError("Karanna ona wede thora ganna (at least 1)."); return; }
-    if (!details) { showError("Karanna ona wede gana poddak liyanna."); $("workDetails").focus(); return; }
+    if (!name) { showError("Please enter your full name."); $("customerName").focus(); return; }
+    if (phoneDigits.length < 9 || phoneDigits.length > 12) { showError("Please enter a valid mobile / WhatsApp number (e.g. 071 123 4567)."); $("phone").focus(); return; }
+    if (!brand) { showError("Please select your vehicle brand."); $("vehicleBrand").focus(); return; }
+    if (!model) { showError("Please enter the vehicle model (e.g. Aqua, Vezel, Premio)."); $("vehicleModel").focus(); return; }
+    if (year && (!/^\d{4}$/.test(year) || +year < 1980 || +year > 2100)) { showError("Please enter a valid year (e.g. 2018), or leave it blank."); $("vehicleYear").focus(); return; }
+    if (!date) { showError("Please pick the date you can come."); $("preferredDate").focus(); return; }
+    if (!services.length) { showError("Please select the work you need (at least one)."); return; }
+    if (!details) { showError("Please tell us about the work you need."); $("workDetails").focus(); return; }
 
     var meta = {
       reference: AL.util.genReference(),
       customer_name: name,
       phone: phone,
-      vehicle_model: vehicle,
+      vehicle_brand: brand,
+      vehicle_model: model,
+      vehicle_year: year || null,
       plate_number: plate || null,
       preferred_date: date,
       preferred_time: time,
@@ -163,18 +179,18 @@
 
     submitBtn.disabled = true;
     var oldText = submitBtn.textContent;
-    submitBtn.textContent = "Ewanawa...";
+    submitBtn.textContent = "Sending...";
     try {
       var booking = await AL.createBooking(meta, photos);
       $("sumRef").textContent = booking.reference;
       $("sumName").textContent = booking.customer_name;
       $("sumVehicle").textContent = [booking.vehicle_brand, booking.vehicle_model, booking.vehicle_year].filter(Boolean).join(" ") + (booking.plate_number ? " (" + booking.plate_number + ")" : "");
       $("sumWhen").textContent = booking.preferred_date + " · " +
-        (booking.preferred_time === "Call to confirm" ? "Call karala confirm karanna" : booking.preferred_time);
+        (booking.preferred_time === "Call to confirm" ? "We will call to confirm" : booking.preferred_time);
       $("sumServices").textContent = (booking.services || []).join(", ");
       $("waShopBtn").href = AL.util.waLink(AL.shop.whatsapp,
-        "Hello AUTO LEGEND, mama booking ekak ewa (" + booking.reference + "). " +
-        "Name: " + booking.customer_name + ", Vehicle: " + booking.vehicle_model +
+        "Hello AUTO LEGEND, I just sent a booking (" + booking.reference + "). " +
+        "Name: " + booking.customer_name + ", Vehicle: " + [booking.vehicle_brand, booking.vehicle_model].filter(Boolean).join(" ") +
         ", Preferred: " + booking.preferred_date + " " + booking.preferred_time + ".");
 
       form.style.display = "none";
@@ -182,7 +198,7 @@
       success.classList.add("show");
       success.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
-      showError(err.message || "Booking eka ewanna bari una. Aaya try karanna.");
+      showError(err.message || "Could not send your booking. Please try again.");
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = oldText;
@@ -191,6 +207,7 @@
 
   $("newBookingBtn").addEventListener("click", function () {
     form.reset();
+    toggleOtherBrand();
     photos = []; renderPhotos();
     if (window.AL) $("preferredDate").min = AL.util.slDateString(new Date());
     $("successView").classList.remove("show");

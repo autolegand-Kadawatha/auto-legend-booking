@@ -35,8 +35,8 @@
     $("emailField").style.display = "";
     $("loginEmail").required = true;
   } else {
-    $("loginHint").textContent = "Demo mode test password (owner ta dunna temporary password eka) danna.";
-    $("modeNote").textContent = "Demo mode: bookings save wenne me browser eke witharai. Live walata Supabase connect karanna (README).";
+    $("loginHint").textContent = "Demo mode: enter the temporary password given to the shop owner.";
+    $("modeNote").textContent = "Demo mode: bookings are saved only in this browser. Connect Supabase for live use (see README).";
   }
 
   function showLogin(msg) {
@@ -56,14 +56,14 @@
     loginError.classList.remove("show"); loginError.textContent = "";
     var email = $("loginEmail").value.trim();
     var pass = $("loginPassword").value;
-    if (!AL.isDemo && !email) { loginError.textContent = "Admin email eka danna."; loginError.classList.add("show"); return; }
-    if (!pass) { loginError.textContent = "Password eka danna."; loginError.classList.add("show"); return; }
+    if (!AL.isDemo && !email) { loginError.textContent = "Please enter the admin email."; loginError.classList.add("show"); return; }
+    if (!pass) { loginError.textContent = "Please enter the password."; loginError.classList.add("show"); return; }
     loginBtn.disabled = true; loginBtn.textContent = "Checking...";
     try {
       await AL.adminLogin(email, pass);
       showDash();
     } catch (err) {
-      loginError.textContent = err.message || "Login fail una.";
+      loginError.textContent = err.message || "Login failed.";
       loginError.classList.add("show");
     } finally {
       loginBtn.disabled = false; loginBtn.textContent = "Login";
@@ -88,9 +88,9 @@
       renderBookings();
     } catch (err) {
       if (err.message === "__SESSION_EXPIRED__") {
-        showLogin("Session eka expire una. Aaya login wenna.");
+        showLogin("Your session has expired. Please log in again.");
       } else {
-        showDashError(err.message || "Bookings load karanna bari una.");
+        showDashError(err.message || "Could not load bookings.");
       }
     }
   }
@@ -101,7 +101,7 @@
   function prefDisplay(b) {
     var d = b.preferred_date || "—";
     var t = b.preferred_time || "";
-    if (!t || t === "Call to confirm") return d + "  (welawa call karala confirm karanna)";
+    if (!t || t === "Call to confirm") return d + "  (we will call to confirm the time)";
     return d + " · " + t;
   }
   function safePhotoSrc(u) {
@@ -164,13 +164,15 @@
       grid.appendChild(d);
     }
     row("Phone", b.phone);
-    row("Vehicle", b.vehicle_model);
+    row("Brand", b.vehicle_brand);
+    row("Model", b.vehicle_model);
+    row("Year", b.vehicle_year);
     row("Plate", b.plate_number);
     card.appendChild(grid);
 
     /* preferred time highlight */
     var pref = el("div", "pref");
-    pref.appendChild(document.createTextNode("Customer enna puluwan welawa: "));
+    pref.appendChild(document.createTextNode("Preferred time: "));
     pref.appendChild(el("b", null, prefDisplay(b)));
     card.appendChild(pref);
 
@@ -217,7 +219,7 @@
         renderBookings();
       } catch (err) {
         sel.value = prev; sel.disabled = false;
-        showDashError(err.message || "Status update fail una.");
+        showDashError(err.message || "Could not update status.");
       }
     });
     actions.appendChild(sel);
@@ -228,8 +230,8 @@
       actions.appendChild(call);
       var wa = el("a", "btn btn-sm btn-green", "WhatsApp");
       wa.href = AL.util.waLink(b.phone,
-        "Hello " + (b.customer_name || "") + ", mama AUTO LEGEND eken. Oyage booking eka (" +
-        (b.reference || "") + ") labuna. Preferred time: " + prefDisplay(b) + ".");
+        "Hello " + (b.customer_name || "") + ", this is AUTO LEGEND. We received your booking (" +
+        (b.reference || "") + "). Preferred time: " + prefDisplay(b) + ".");
       wa.target = "_blank"; wa.rel = "noopener";
       actions.appendChild(wa);
     }
@@ -239,7 +241,7 @@
     var del = el("button", "btn btn-sm btn-danger", "Delete");
     del.type = "button";
     del.addEventListener("click", async function () {
-      if (!window.confirm("Delete booking " + (b.reference || "") + "? Meeka ආපසු ගන්න බෑ.")) return;
+      if (!window.confirm("Delete booking " + (b.reference || "") + "? This cannot be undone.")) return;
       del.disabled = true;
       try {
         await AL.deleteBooking(b);
@@ -247,7 +249,7 @@
         renderBookings();
       } catch (err) {
         del.disabled = false;
-        showDashError(err.message || "Delete fail una.");
+        showDashError(err.message || "Could not delete booking.");
       }
     });
     actions.appendChild(del);

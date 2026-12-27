@@ -46,7 +46,7 @@
     return "AL-" + p + r;
   }
   async function sha256Hex(text) {
-    if (!window.crypto || !crypto.subtle) throw new Error("Secure (HTTPS) connection ekak ona password check karanna.");
+    if (!window.crypto || !crypto.subtle) throw new Error("A secure (HTTPS) connection is needed to check the password.");
     var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
@@ -57,7 +57,7 @@
   }
   function demoSave(list) {
     try { localStorage.setItem(LS_KEY, JSON.stringify(list)); }
-    catch (e) { throw new Error("Demo mode: browser storage eka pirila! Photo ganna adu karala aaya ewanna (Supabase connect kalama me prashna eka nehe)."); }
+    catch (e) { throw new Error("Demo mode storage is full. Try fewer or smaller photos (this will not happen once Supabase is connected)."); }
   }
 
   /* ---------------- supabase ---------------- */
@@ -75,7 +75,7 @@
       headers: sbHeaders({ "Content-Type": "image/jpeg", "x-upsert": "false" }),
       body: blob
     });
-    if (!res.ok) throw new Error("Photo upload fail una (status " + res.status + ").");
+    if (!res.ok) throw new Error("Photo upload failed (status " + res.status + ").");
     return SB + "/storage/v1/object/public/vehicle-photos/" + path;
   }
 
@@ -100,7 +100,7 @@
       headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
       body: JSON.stringify(row)
     });
-    if (!res.ok) throw new Error("Booking eka save karanna bari una (status " + res.status + ").");
+    if (!res.ok) throw new Error("Could not save your booking (status " + res.status + ").");
     var data = await res.json().catch(function () { return null; });
     if (data && data[0]) return data[0];
     return Object.assign({}, row, { created_at: new Date().toISOString() });
@@ -115,7 +115,7 @@
       if (h === (cfg.demoPasswordHash || "").toLowerCase()) {
         sessionStorage.setItem(SS_DEMO, "1"); return true;
       }
-      throw new Error("Password eka waradiyi. Aaya try karanna.");
+      throw new Error("Incorrect password. Please try again.");
     }
     var res = await fetch(SB + "/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -124,7 +124,7 @@
     });
     var data = await res.json().catch(function () { return {}; });
     if (!res.ok || !data.access_token) {
-      throw new Error(data.error_description || data.msg || "Login fail una. Email/password eka check karanna.");
+      throw new Error(data.error_description || data.msg || "Login failed. Please check your email and password.");
     }
     sessionStorage.setItem(SS_TOKEN, data.access_token);
     return true;
@@ -140,7 +140,7 @@
     }
     var res = await fetch(SB + "/rest/v1/bookings?select=*&order=created_at.desc", { headers: sbHeaders() });
     if (res.status === 401) { adminLogout(); throw new Error("__SESSION_EXPIRED__"); }
-    if (!res.ok) throw new Error("Bookings load karanna bari una (status " + res.status + ").");
+    if (!res.ok) throw new Error("Could not load bookings (status " + res.status + ").");
     return await res.json();
   }
 
@@ -155,7 +155,7 @@
       headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
       body: JSON.stringify({ status: status })
     });
-    if (!res.ok) throw new Error("Status update karanna bari una (status " + res.status + ").");
+    if (!res.ok) throw new Error("Could not update status (status " + res.status + ").");
   }
 
   async function deleteBooking(booking) {
@@ -165,7 +165,7 @@
     var res = await fetch(SB + "/rest/v1/bookings?id=eq." + encodeURIComponent(booking.id), {
       method: "DELETE", headers: sbHeaders()
     });
-    if (!res.ok) throw new Error("Delete karanna bari una (status " + res.status + ").");
+    if (!res.ok) throw new Error("Could not delete booking (status " + res.status + ").");
   }
 
   window.AL = {
