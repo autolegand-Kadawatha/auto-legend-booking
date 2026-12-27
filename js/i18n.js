@@ -107,7 +107,9 @@
     sumType: { en: "Type", si: "වර්ගය" },
     billAttached: { en: "{n} bill photo(s) attached — tap Send booking to finish.", si: "{n} bill ඡායාරූපයක් එක් කරන ලදී — අවසන් කිරීමට Send booking ඔබන්න." },
     errComplaint: { en: "Please tell us your complaint for this warranty claim.", si: "කරුණාකර මෙම warranty claim එකේ පැමිණිල්ල කියන්න." },
-    errMaxBill: { en: "Maximum {max} bill photos. Remove a photo first.", si: "උපරිම bill ඡායාරූප {max}ක් පමණි. මුලින්ම එකක් ඉවත් කරන්න." }
+    errMaxBill: { en: "Maximum {max} bill photos. Remove a photo first.", si: "උපරිම bill ඡායාරූප {max}ක් පමණි. මුලින්ම එකක් ඉවත් කරන්න." },
+    shareWa: { en: "Share on WhatsApp", si: "WhatsApp එකෙන් share කරන්න" },
+    shareMsg: { en: "Book your AUTO LEGEND visit here:", si: "ඔබේ AUTO LEGEND visit එක මෙතැනින් book කරන්න:" }
   };
 
   var LS_LANG = "al_lang";

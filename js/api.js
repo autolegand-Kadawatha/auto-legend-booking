@@ -162,6 +162,20 @@
     if (!res.ok) throw new Error("Could not update status (status " + res.status + ").");
   }
 
+  async function updatePhone(booking, phone) {
+    if (isDemo) {
+      var list = demoAll();
+      for (var i = 0; i < list.length; i++) if (list[i].id === booking.id) list[i].phone = phone;
+      demoSave(list); return;
+    }
+    var res = await fetch(SB + "/rest/v1/bookings?id=eq." + encodeURIComponent(booking.id), {
+      method: "PATCH",
+      headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+      body: JSON.stringify({ phone: phone })
+    });
+    if (!res.ok) throw new Error("Could not update phone number (status " + res.status + ").");
+  }
+
   async function deleteBooking(booking) {
     if (isDemo) {
       demoSave(demoAll().filter(function (b) { return b.id !== booking.id; })); return;
@@ -180,6 +194,7 @@
     adminLogout: adminLogout,
     listBookings: listBookings,
     updateStatus: updateStatus,
+    updatePhone: updatePhone,
     deleteBooking: deleteBooking,
     util: {
       phoneIntl: utilPhoneIntl,

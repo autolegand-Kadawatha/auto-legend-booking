@@ -97,3 +97,12 @@ h1,h2,h3{font-family:Oswald,"Arial Narrow",Arial,sans-serif;text-transform:upper
 
 .type-warranty_claim{background:var(--red);color:#fff;border-color:var(--red)}
 .type-new_work{background:rgba(255,255,255,.08);color:#ddd}
+
+/* ---------- editable phone + screenshot protection + long text ---------- */
+.phone-input{background:var(--deep);border:1px solid var(--line);color:#fff;border-radius:8px;padding:6px 9px;font-size:14px;width:168px;font-family:Inter,Arial,sans-serif}
+.phone-input:focus{outline:none;border-color:var(--red2)}
+.booking,.booking .work,.b-grid div{overflow-wrap:anywhere}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+body.screen-blur main,body.screen-blur .dash-head{filter:blur(14px)}
+@media print{body *{display:none !important}body::after{content:"AUTO LEGEND — Printing is disabled for privacy";display:block;padding:40px;font-family:Arial,sans-serif;font-size:18px;color:#000}}

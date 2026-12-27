@@ -165,7 +165,37 @@
       d.appendChild(document.createTextNode(" " + v));
       grid.appendChild(d);
     }
-    row("Phone", b.phone);
+    var phoneDiv = el("div");
+    phoneDiv.appendChild(el("span", "k", "Phone:"));
+    var phoneInput = el("input");
+    phoneInput.type = "tel";
+    phoneInput.className = "phone-input";
+    phoneInput.value = b.phone || "";
+    phoneInput.placeholder = "Add phone number";
+    phoneInput.setAttribute("aria-label", "Customer phone number");
+    phoneInput.addEventListener("change", async function () {
+      var val = phoneInput.value.trim();
+      if (val === (b.phone || "")) return;
+      var digits = val.replace(/\D/g, "");
+      if (digits.length < 9 || digits.length > 12) {
+        showDashError("Please enter a valid phone number, or clear it and save again after checking.");
+        phoneInput.value = b.phone || "";
+        return;
+      }
+      phoneInput.disabled = true;
+      try {
+        await AL.updatePhone(b, val);
+        b.phone = val;
+        renderBookings();
+      } catch (err) {
+        phoneInput.disabled = false;
+        phoneInput.value = b.phone || "";
+        showDashError(err.message || "Could not update phone number.");
+      }
+    });
+    phoneDiv.appendChild(document.createTextNode(" "));
+    phoneDiv.appendChild(phoneInput);
+    grid.appendChild(phoneDiv);
     row("Brand", b.vehicle_brand);
     row("Model", b.vehicle_model);
     row("Year", b.vehicle_year);
@@ -285,6 +315,13 @@
 
   /* ---------- init ---------- */
   if (AL.hasAdminSession()) showDash();
+
+  /* share booking-link button (customer form URL on WhatsApp) */
+  var shareWaAdmin = $("shareWaAdmin");
+  if (shareWaAdmin) {
+    var bookingUrl = window.location.href.split("/admin")[0] + "/";
+    shareWaAdmin.href = "https://wa.me/?text=" + encodeURIComponent("Book your AUTO LEGEND visit here: " + bookingUrl);
+  }
 
   /* live mode: quietly refresh every 60s so new bookings appear */
   if (!AL.isDemo) setInterval(function () {

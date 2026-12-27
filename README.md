@@ -124,6 +124,7 @@ karanna lagey design karala thiyanawa. Eka scan kalama site eka open wenawa.
 | `js/api.js` | Data layer (Supabase / demo switch) |
 | `js/app.js` | Public form: time slots, photo compress/preview, submit |
 | `js/i18n.js` | Sinhala/English switch on the customer form (choice remembered per device) |
+| `js/protect.js` | Screenshot/copy/print protection for the form + admin (browser-level) |
 | `js/admin.js` | Admin: login, SL clock, list, statuses, call/WhatsApp |
 | `css/style.css`, `css/admin.css` | AUTO LEGEND black/red styling |
 | `supabase/schema.sql` | Database + storage + security setup |
@@ -146,6 +147,16 @@ karanna lagey design karala thiyanawa. Eka scan kalama site eka open wenawa.
 - **Admin login fail (live)**: Authentication > Users wala user eka
   "Auto Confirm" karalada? Email/password hariyata gahuwada?
 - **"Session eka expire una"**: aaya login wenna. Normal deyak.
+
+**Share button:** customer page (hero + success screen) and admin header have a
+"Share on WhatsApp" button that sends the booking-form link via WhatsApp.
+
+**Screenshot protection:** copy/right-click outside form fields is blocked,
+Ctrl+S/Ctrl+P and the PrintScreen key are intercepted, printing is disabled,
+and the page blurs when the window/tab loses focus. This is best-effort
+browser-level protection only — a phone hardware screenshot or an external
+camera cannot be blocked by any website. Admins can also add/fix the
+customer phone number directly on a booking card.
 
 Status meanings: `New` (aluth booking) -> `Called` (shop eken call kala) ->
 `Confirmed` (welawa confirm una) -> `Done` (weda iwara) / `Cancelled`.
