@@ -5,6 +5,7 @@
   var errorBox = $("errorBox");
   var submitBtn = $("submitBtn");
   var MAX_PHOTOS = 5;
+  var t = function (key, params) { return window.ALI18N ? ALI18N.t(key, params) : key; };
 
   /* ---------- Sri Lanka clock (Asia/Colombo) ---------- */
   var clockEl = $("slTimePublic");
@@ -67,14 +68,14 @@
         canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
         URL.revokeObjectURL(url);
         canvas.toBlob(function (blob) {
-          if (!blob) { reject(new Error("Could not read photo: " + file.name)); return; }
+          if (!blob) { reject(new Error(t("errReadPhoto", { name: file.name }))); return; }
           var reader = new FileReader();
           reader.onload = function () { resolve({ blob: blob, dataUrl: reader.result, name: file.name }); };
-          reader.onerror = function () { reject(new Error("Could not read photo: " + file.name)); };
+          reader.onerror = function () { reject(new Error(t("errReadPhoto", { name: file.name }))); };
           reader.readAsDataURL(blob);
         }, "image/jpeg", 0.82);
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Could not open photo: " + file.name)); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(t("errOpenPhoto", { name: file.name }))); };
       img.src = url;
     });
   }
@@ -97,7 +98,7 @@
       photoPreview.appendChild(div);
     });
     photoCount.textContent = photos.length
-      ? photos.length + " photo(s) attached — tap Send booking to finish."
+      ? t("photosAttached", { n: photos.length })
       : "";
   }
 
@@ -106,9 +107,9 @@
     var images = files.filter(function (f) {
       return f.type.indexOf("image/") === 0 || /\.(heic|heif)$/i.test(f.name);
     });
-    if (files.length && !images.length) { showError("You can upload photos only."); return; }
+    if (files.length && !images.length) { showError(t("errPhotosOnly")); return; }
     if (photos.length + images.length > MAX_PHOTOS) {
-      showError("Maximum " + MAX_PHOTOS + " photos. Remove a photo first.");
+      showError(t("errMaxPhotos", { max: MAX_PHOTOS }));
       images = images.slice(0, MAX_PHOTOS - photos.length);
     }
     for (var i = 0; i < images.length; i++) {
@@ -154,14 +155,14 @@
     );
 
     var phoneDigits = phone.replace(/\D/g, "");
-    if (!name) { showError("Please enter your full name."); $("customerName").focus(); return; }
-    if (phoneDigits.length < 9 || phoneDigits.length > 12) { showError("Please enter a valid mobile / WhatsApp number (e.g. 071 123 4567)."); $("phone").focus(); return; }
-    if (!brand) { showError("Please select your vehicle brand."); $("vehicleBrand").focus(); return; }
-    if (!model) { showError("Please enter the vehicle model (e.g. Aqua, Vezel, Premio)."); $("vehicleModel").focus(); return; }
-    if (year && (!/^\d{4}$/.test(year) || +year < 1980 || +year > 2100)) { showError("Please enter a valid year (e.g. 2018), or leave it blank."); $("vehicleYear").focus(); return; }
-    if (!date) { showError("Please pick the date you can come."); $("preferredDate").focus(); return; }
-    if (!services.length) { showError("Please select the work you need (at least one)."); return; }
-    if (!details) { showError("Please tell us about the work you need."); $("workDetails").focus(); return; }
+    if (!name) { showError(t("errName")); $("customerName").focus(); return; }
+    if (phoneDigits.length < 9 || phoneDigits.length > 12) { showError(t("errPhone")); $("phone").focus(); return; }
+    if (!brand) { showError(t("errBrand")); $("vehicleBrand").focus(); return; }
+    if (!model) { showError(t("errModel")); $("vehicleModel").focus(); return; }
+    if (year && (!/^\d{4}$/.test(year) || +year < 1980 || +year > 2100)) { showError(t("errYear")); $("vehicleYear").focus(); return; }
+    if (!date) { showError(t("errDate")); $("preferredDate").focus(); return; }
+    if (!services.length) { showError(t("errServices")); return; }
+    if (!details) { showError(t("errDetails")); $("workDetails").focus(); return; }
 
     var meta = {
       reference: AL.util.genReference(),
@@ -179,26 +180,24 @@
 
     submitBtn.disabled = true;
     var oldText = submitBtn.textContent;
-    submitBtn.textContent = "Sending...";
+    submitBtn.textContent = t("sending");
     try {
       var booking = await AL.createBooking(meta, photos);
       $("sumRef").textContent = booking.reference;
       $("sumName").textContent = booking.customer_name;
       $("sumVehicle").textContent = [booking.vehicle_brand, booking.vehicle_model, booking.vehicle_year].filter(Boolean).join(" ") + (booking.plate_number ? " (" + booking.plate_number + ")" : "");
       $("sumWhen").textContent = booking.preferred_date + " · " +
-        (booking.preferred_time === "Call to confirm" ? "We will call to confirm" : booking.preferred_time);
+        (booking.preferred_time === "Call to confirm" ? t("callToConfirmShort") : booking.preferred_time);
       $("sumServices").textContent = (booking.services || []).join(", ");
       $("waShopBtn").href = AL.util.waLink(AL.shop.whatsapp,
-        "Hello AUTO LEGEND, I just sent a booking (" + booking.reference + "). " +
-        "Name: " + booking.customer_name + ", Vehicle: " + [booking.vehicle_brand, booking.vehicle_model].filter(Boolean).join(" ") +
-        ", Preferred: " + booking.preferred_date + " " + booking.preferred_time + ".");
+        t("waShopMsg", { ref: booking.reference, name: booking.customer_name, vehicle: [booking.vehicle_brand, booking.vehicle_model].filter(Boolean).join(" "), date: booking.preferred_date, time: booking.preferred_time }));
 
       form.style.display = "none";
       var success = $("successView");
       success.classList.add("show");
       success.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
-      showError(err.message || "Could not send your booking. Please try again.");
+      showError(err.message || t("errSend"));
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = oldText;
@@ -216,4 +215,5 @@
   });
 
   renderPhotos();
+  document.addEventListener("al-lang-changed", function () { renderPhotos(); });
 })();

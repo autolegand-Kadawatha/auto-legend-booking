@@ -121,3 +121,12 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 34px;colo
 footer .f-brand{font-family:Oswald,Arial,sans-serif;color:var(--white);letter-spacing:.08em;font-size:15px}
 footer a{color:#ddd;text-decoration:none}
 footer a:hover{color:var(--red2)}
+
+/* ---------- language switch (EN / සිංහල) ---------- */
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--deep);flex:none}
+.lang-switch button{border:0;background:transparent;color:var(--muted);font-family:Inter,Arial,sans-serif;font-weight:800;font-size:12px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;line-height:1.2}
+.lang-switch button.active{background:var(--red);color:#fff}
+.lang-switch button:hover{color:#fff}
+.lang-switch button.active:hover{color:#fff}
+@media(max-width:560px){.sl-chip{display:none}.topbar .btn-sm{padding:8px 10px;font-size:12px}}

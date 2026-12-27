@@ -123,6 +123,7 @@ karanna lagey design karala thiyanawa. Eka scan kalama site eka open wenawa.
 | `js/config.js` | Supabase keys, shop phone/address, demo password hash |
 | `js/api.js` | Data layer (Supabase / demo switch) |
 | `js/app.js` | Public form: time slots, photo compress/preview, submit |
+| `js/i18n.js` | Sinhala/English switch on the customer form (choice remembered per device) |
 | `js/admin.js` | Admin: login, SL clock, list, statuses, call/WhatsApp |
 | `css/style.css`, `css/admin.css` | AUTO LEGEND black/red styling |
 | `supabase/schema.sql` | Database + storage + security setup |
