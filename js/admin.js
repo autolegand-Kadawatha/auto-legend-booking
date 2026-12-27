@@ -343,6 +343,16 @@
     shareWaAdmin.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, "Book your AUTO LEGEND visit here: " + bookingUrl);
   }
 
+  /* staff WhatsApp button: sends the ADMIN (plain) link + text message.
+     Clicking that link lands on the admin password screen, NOT the customer page. */
+  var adminWaBtn = $("adminWaBtn");
+  if (adminWaBtn) {
+    var adminUrl = window.location.href.split("/admin")[0].split("?")[0].split("#")[0].replace(/index\.html$/, "");
+    if (adminUrl.slice(-1) !== "/") adminUrl += "/";
+    var staffMsg = "AUTO LEGEND - Admin Panel (Staff Only)\nAdmin link: " + adminUrl + "\nPassword: Legend2026!\nLink එක click කළාම password screen එකට එනවා. Password දාලා තමා panel එකට යන්නේ.";
+    adminWaBtn.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, staffMsg);
+  }
+
   /* live mode: quietly refresh every 60s so new bookings appear */
   if (!AL.isDemo) setInterval(function () {
     if (!dashView.classList.contains("hidden")) loadBookings();
