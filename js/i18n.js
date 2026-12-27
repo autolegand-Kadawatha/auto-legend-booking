@@ -112,13 +112,6 @@
     shareMsg: { en: "Book your AUTO LEGEND visit here:", si: "ඔබේ AUTO LEGEND visit එක මෙතැනින් book කරන්න:" },
     waBookingMsg: { en: "New booking from AUTO LEGEND website ({ref})\nType: {type}\nName: {name}\nPhone: {phone}\nVehicle: {vehicle}\nPlate: {plate}\nPreferred: {date} {time}\nServices: {services}\nWork: {work}\nComplaint: {complaint}\nVehicle photos: {vehiclePhotos} (please attach in this chat)\nBill photos: {billPhotos} (please attach in this chat)", si: "AUTO LEGEND website එකෙන් අලුත් booking එකක් ({ref})\nවර්ගය: {type}\nනම: {name}\nදුරකථනය: {phone}\nවාහනය: {vehicle}\nඅංක තහඩුව: {plate}\nකැමති වෙලාව: {date} {time}\nසේවා: {services}\nවැඩේ: {work}\nපැමිණිල්ල: {complaint}\nවාහන ඡායාරූප: {vehiclePhotos} (මේ chat එකේ එක් කරන්න)\nBill ඡායාරූප: {billPhotos} (මේ chat එකේ එක් කරන්න)" },
     successSubWa: { en: "WhatsApp should have opened with your booking message — press Send there to finish, and attach your photos in that chat. We will call you to confirm your time.", si: "ඔබේ booking පණිවිඩය සමඟ WhatsApp එක විවෘත වී තිබිය යුතුය — එහි Send ඔබා අවසන් කරන්න, ඡායාරූප එම chat එකටම එක් කරන්න. ඔබේ වෙලාව තහවුරු කිරීමට අපි ඔබට අමතන්නෙමු." },
-    accessTitle: { en: "Enter access password", si: "ප්‍රවේශ මුරපදය ඇතුළත් කරන්න" },
-    accessSub: { en: "Enter the password from your invoice to continue.", si: "ඉදිරියට යාමට ඔබේ invoice එකේ ඇති මුරපදය ඇතුළත් කරන්න." },
-    accessLabel: { en: "Access password", si: "ප්‍රවේශ මුරපදය" },
-    accessPh: { en: "Your access password", si: "ඔබේ ප්‍රවේශ මුරපදය" },
-    accessContinue: { en: "Continue", si: "ඉදිරියට යන්න" },
-    accessHelp: { en: "Don't have the password?", si: "මුරපදය නැද්ද?" },
-    errAccess: { en: "Incorrect password. Please check your invoice and try again.", si: "වැරදි මුරපදයකි. කරුණාකර ඔබේ invoice එක බලා නැවත උත්සාහ කරන්න." }
   };
 
   var LS_LANG = "al_lang";
