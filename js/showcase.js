@@ -47,7 +47,8 @@
     box.innerHTML = list.map(function (it) {
       var msg = (pick(it, "title") || "") + " - AUTO LEGEND";
       var link = pageUrl();
-      var wa = "https://wa.me/?text=" + encodeURIComponent(msg + "\n" + link);
+      var waNum = (window.AL && AL.util && AL.util.phoneIntl) ? AL.util.phoneIntl(AL.shop.whatsapp) : "94765276052";
+      var wa = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(msg + "\n" + link);
       return '<article class="show-card">' +
         '<div class="show-photo"><img loading="lazy" alt="" src="' + esc(it.photo) + '"></div>' +
         '<div class="show-body"><h3>' + esc(pick(it, "title")) + '</h3>' +
