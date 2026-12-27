@@ -337,8 +337,9 @@
   /* share booking-link button (customer form URL on WhatsApp) */
   var shareWaAdmin = $("shareWaAdmin");
   if (shareWaAdmin) {
-    var bookingUrl = window.location.href.split("/admin")[0];
+    var bookingUrl = window.location.href.split("/admin")[0].split("?")[0].split("#")[0].replace(/index\.html$/, "");
     if (bookingUrl.slice(-1) !== "/") bookingUrl += "/";
+    bookingUrl += "?book=1";
     shareWaAdmin.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, "Book your AUTO LEGEND visit here: " + bookingUrl);
   }
 

@@ -332,7 +332,9 @@
   });
 
   document.querySelectorAll(".share-wa-btn").forEach(function (a) {
-    a.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, t("shareMsg") + " " + window.location.href.split("#")[0]);
+    var custBase = (window.location.origin + window.location.pathname).replace(/index\.html$/, "");
+    if (custBase.slice(-1) !== "/") custBase += "/";
+    a.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, t("shareMsg") + " " + custBase + "?book=1");
     a.target = "_blank"; a.rel = "noopener";
   });
 

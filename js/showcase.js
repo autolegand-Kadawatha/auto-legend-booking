@@ -58,9 +58,9 @@
     }).join("");
   }
   function pageUrl() {
-    var u = window.location.href.split("#")[0].split("/admin")[0];
+    var u = window.location.href.split("#")[0].split("?")[0].split("/admin")[0].replace(/index\.html$/, "");
     if (u.slice(-1) !== "/") u += "/";
-    return u;
+    return u + "?book=1";
   }
 
   /* ---------- admin tools ---------- */
