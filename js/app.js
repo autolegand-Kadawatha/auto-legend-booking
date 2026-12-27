@@ -332,7 +332,7 @@
   });
 
   document.querySelectorAll(".share-wa-btn").forEach(function (a) {
-    a.href = "https://wa.me/?text=" + encodeURIComponent(t("shareMsg") + " " + window.location.href.split("#")[0]);
+    a.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, t("shareMsg") + " " + window.location.href.split("#")[0]);
     a.target = "_blank"; a.rel = "noopener";
   });
 

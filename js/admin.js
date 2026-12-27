@@ -339,7 +339,7 @@
   if (shareWaAdmin) {
     var bookingUrl = window.location.href.split("/admin")[0];
     if (bookingUrl.slice(-1) !== "/") bookingUrl += "/";
-    shareWaAdmin.href = "https://wa.me/?text=" + encodeURIComponent("Book your AUTO LEGEND visit here: " + bookingUrl);
+    shareWaAdmin.href = AL.util.waLink(AL.shop.whatsapp || AL.shop.phoneIntl, "Book your AUTO LEGEND visit here: " + bookingUrl);
   }
 
   /* live mode: quietly refresh every 60s so new bookings appear */

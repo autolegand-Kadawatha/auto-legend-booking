@@ -187,7 +187,10 @@ karanna lagey design karala thiyanawa. Eka scan kalama site eka open wenawa.
 - **"Session eka expire una"**: aaya login wenna. Normal deyak.
 
 **Share button:** customer page (hero + success screen) and admin header have a
-"Share on WhatsApp" button that sends the booking-form link via WhatsApp.
+"Share on WhatsApp" button that opens WhatsApp directly to the shop
+number (076 527 6052) with the booking-form link prefilled - no contact
+picker. (A no-number wa.me link is what makes WhatsApp ask you to pick a
+contact first, so every WhatsApp link in this site includes the number.)
 
 **Screenshot protection:** copy/right-click outside form fields is blocked,
 Ctrl+S/Ctrl+P and the PrintScreen key are intercepted, printing is disabled,
