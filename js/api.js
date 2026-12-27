@@ -43,9 +43,9 @@
   }
   function isTodaySL(iso) { return slDateString(new Date(iso)) === slDateString(new Date()); }
   function genReference() {
-    var p = Date.now().toString(36).toUpperCase().slice(-4);
-    var r = Math.random().toString(36).slice(2, 5).toUpperCase();
-    return "AL-" + p + r;
+    var p = Date.now().toString(36).toUpperCase();
+    var r = Math.random().toString(36).slice(2, 8).toUpperCase();
+    return "AL-" + p + "-" + r;
   }
   async function sha256Hex(text) {
     if (!window.crypto || !crypto.subtle) throw new Error("A secure (HTTPS) connection is needed to check the password.");

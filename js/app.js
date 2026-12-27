@@ -255,29 +255,33 @@
       complaint: complaint || null
     };
 
-    var waBookingUrl = null;
-    if (AL.isWhatsApp) {
-      var waMsg = t("waBookingMsg", {
-        ref: meta.reference,
-        type: isWarranty ? t("typeWarranty") : t("typeNewWork"),
-        name: name, phone: phone,
-        vehicle: [brand, model, year].filter(Boolean).join(" "),
-        plate: plate || "-",
-        date: date, time: time,
-        services: services.join(", "), work: details,
-        complaint: complaint || "-",
-        vehiclePhotos: photos.length,
-        billPhotos: isWarranty ? billPhotos.length : 0
-      });
-      waBookingUrl = AL.util.waLink(AL.shop.whatsapp, waMsg);
-      window.open(waBookingUrl, "_blank");
-    }
-
     submitBtn.disabled = true;
     var oldText = submitBtn.textContent;
     submitBtn.textContent = t("sending");
+    var waWin = null;
+    try {
+      waWin = window.open("", "_blank"); /* hold the popup slot while saving (DB upload can take a few seconds) */
+    } catch (e) { /* popup blocked: the success-screen WhatsApp button below is the fallback */ }
     try {
       var booking = await AL.createBooking(meta, photos, isWarranty ? billPhotos : []);
+      var siteBase = (window.location.origin + window.location.pathname).replace(/index\.html$/, "");
+      if (siteBase.slice(-1) !== "/") siteBase += "/";
+      var waMsg = t("waBookingMsg", {
+        ref: booking.reference,
+        adminLink: siteBase + "admin/?id=" + encodeURIComponent(booking.reference),
+        type: booking.request_type === "warranty_claim" ? t("typeWarranty") : t("typeNewWork"),
+        name: booking.customer_name, phone: booking.phone,
+        vehicle: [booking.vehicle_brand, booking.vehicle_model, booking.vehicle_year].filter(Boolean).join(" "),
+        plate: booking.plate_number || "-",
+        date: booking.preferred_date, time: booking.preferred_time,
+        services: (booking.services || []).join(", "), work: booking.work_details,
+        complaint: booking.complaint || "-",
+        vehiclePhotos: photos.length,
+        billPhotos: isWarranty ? billPhotos.length : 0
+      });
+      var waBookingUrl = AL.util.waLink(AL.shop.whatsapp, waMsg);
+      if (waWin && !waWin.closed) { waWin.location.href = waBookingUrl; }
+      else { window.open(waBookingUrl, "_blank"); }
       $("sumRef").textContent = booking.reference;
       $("sumType").textContent = booking.request_type === "warranty_claim" ? t("typeWarranty") : t("typeNewWork");
       $("sumName").textContent = booking.customer_name;
@@ -297,6 +301,7 @@
       success.classList.add("show");
       success.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
+      if (waWin && !waWin.closed) { try { waWin.close(); } catch (e) {} }
       showError(err.message || t("errSend"));
     } finally {
       submitBtn.disabled = false;

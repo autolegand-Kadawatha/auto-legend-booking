@@ -63,6 +63,12 @@ switches to central database mode with real admin login.
 - **Customer/QR link:** `https://yohanapple76-bot.github.io/auto-legend-booking/` (plain root) -> language select -> booking form. ඕනෑම QR card එකක් (පරණ එකైనත්, අලුත් එකైనත්) scan කළාම මේ customer page එකටම එනවා — password අහන්නේ නෑ. WhatsApp share buttons walin yawanne me link eka. (අලුත් card එකේ තියෙන `?book=1` link එකකුත් වැඩ කරනවා — root page එක param එක නොසලකා customer page එකම පෙන්වනවා.)
 - **Staff/admin link:** `https://yohanapple76-bot.github.io/auto-legend-booking/admin/` -> admin panel password screen. Staffලා bookmark කරගන්න / WhatsApp එකේ save කරගන්න ඕනේ මේ link එක. Admin panel එකේ "Admin link WhatsApp එකට" button එක යවන්නේ මේ link එක (text message එකත් එක්ක).
 
+### Booking ID සහ Admin Link එක (?id=)
+- Customer submit කළාම unique Booking ID එකක් (`AL-...`) හැදෙනවා. දත්ත save වුණාට පස්සේ (Database එකට — Supabase connect කරලා නම්; නැත්නම් මේ device එකේ) WhatsApp message එක auto-open වෙනවා.
+- WhatsApp message එකේ: නම, දුරකථනය, වාහනයේ විස්තර, සම්පූර්ණ booking විස්තරය, සහ **Admin Link** එක: `https://yohanapple76-bot.github.io/auto-legend-booking/admin/?id=AL-XXXX` (encode වෙලා, click කරන්න පුළුවන්).
+- Shop එකෙන් ඒ link එක click කළාම: password screen → password දැම්මට පස්සේ ඒ booking එක dashboard එකේ highlight වෙලා පේනවා. (Database connect කරලා නැත්නම් ඒ booking එක තියෙන්නේ ඒ device එකේ විතරයි — WhatsApp message එකේම සම්පූර්ණ විස්තර තියෙනවා.)
+- Database එකෙන් save වෙන විදිහට සහ customer ට ආයේ වෙනස් කරන්න බැරි විදිහට (anon insert-only): පහල "2) Supabase free connect karanna" බලන්න.
+
 ## Customer flow (QR eken enawa)
 
 1. Customer invoice eke thiyena QR eka scan karanawa -> `index.html`

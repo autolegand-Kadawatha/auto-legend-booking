@@ -7,6 +7,9 @@
   var bookingsList = $("bookingsList"), emptyState = $("emptyState");
   var dashError = $("dashError");
   var bookings = [];
+  var wantedId = "";
+  try { wantedId = new URLSearchParams(window.location.search).get("id") || ""; } catch (e) { wantedId = ""; }
+  var wantedFocusDone = false;
 
   var STATUS_LABEL = { new: "New", called: "Called", confirmed: "Confirmed", done: "Done", cancelled: "Cancelled" };
   var TYPE_LABEL = { new_work: "New work", warranty_claim: "Warranty claim" };
@@ -38,7 +41,7 @@
   } else {
     $("loginHint").textContent = "Demo mode: enter the temporary password given to the shop owner.";
     $("modeNote").textContent = AL.isWhatsApp
-      ? "Bookings arrive on the shop WhatsApp. This panel shows bookings submitted from this device only."
+      ? "Bookings arrive on the shop WhatsApp. Open the Admin link in the WhatsApp message to jump to that booking (?id=). This panel lists bookings saved on this device (or in the database, once Supabase is connected)."
       : "Demo mode: bookings are saved only in this browser. Connect Supabase for live use (see README).";
   }
 
@@ -90,6 +93,7 @@
     try {
       bookings = await AL.listBookings();
       renderBookings();
+      focusWantedBooking();
     } catch (err) {
       if (err.message === "__SESSION_EXPIRED__") {
         showLogin("Your session has expired. Please log in again.");
@@ -142,8 +146,26 @@
     rows.forEach(function (b) { bookingsList.appendChild(renderCard(b)); });
   }
 
+  function focusWantedBooking() {
+    if (!wantedId || wantedFocusDone) return;
+    wantedFocusDone = true;
+    var found = null;
+    for (var i = 0; i < bookings.length; i++) {
+      if (String(bookings[i].reference || "") === wantedId || String(bookings[i].id || "") === wantedId) { found = bookings[i]; break; }
+    }
+    if (found) {
+      showDashError("Booking " + wantedId + " \u2014 details below.");
+      var card = bookingsList.querySelector('[data-ref="' + wantedId + '"]');
+      if (card) { try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+    } else {
+      showDashError("Booking " + wantedId + " was not found in this list. The full details are in the WhatsApp message. (Connect the database so admin links work on any device.)");
+    }
+  }
+
   function renderCard(b) {
     var card = el("article", "booking" + (b.status === "new" ? " is-new" : ""));
+    if (b.reference) card.setAttribute("data-ref", b.reference);
+    if (wantedId && (String(b.reference || "") === wantedId || String(b.id || "") === wantedId)) card.classList.add("booking-highlight");
 
     /* top row: reference + received time + status pill */
     var top = el("div", "b-top");

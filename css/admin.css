@@ -106,3 +106,5 @@ body{-webkit-user-select:none;user-select:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 body.screen-blur main,body.screen-blur .dash-head{filter:blur(14px)}
 @media print{body *{display:none !important}body::after{content:"AUTO LEGEND — Printing is disabled for privacy";display:block;padding:40px;font-family:Arial,sans-serif;font-size:18px;color:#000}}
+
+.booking.booking-highlight{outline:3px solid #e00000;outline-offset:2px}

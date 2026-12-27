@@ -110,15 +110,16 @@
     errMaxBill: { en: "Maximum {max} bill photos. Remove a photo first.", si: "උපරිම bill ඡායාරූප {max}ක් පමණි. මුලින්ම එකක් ඉවත් කරන්න." },
     shareWa: { en: "Share on WhatsApp", si: "WhatsApp එකෙන් share කරන්න" },
     shareMsg: { en: "Book your AUTO LEGEND visit here:", si: "ඔබේ AUTO LEGEND visit එක මෙතැනින් book කරන්න:" },
-    waBookingMsg: { en: "New booking from AUTO LEGEND website ({ref})\nType: {type}\nName: {name}\nPhone: {phone}\nVehicle: {vehicle}\nPlate: {plate}\nPreferred: {date} {time}\nServices: {services}\nWork: {work}\nComplaint: {complaint}\nVehicle photos: {vehiclePhotos} (please attach in this chat)\nBill photos: {billPhotos} (please attach in this chat)", si: "AUTO LEGEND website එකෙන් අලුත් booking එකක් ({ref})\nවර්ගය: {type}\nනම: {name}\nදුරකථනය: {phone}\nවාහනය: {vehicle}\nඅංක තහඩුව: {plate}\nකැමති වෙලාව: {date} {time}\nසේවා: {services}\nවැඩේ: {work}\nපැමිණිල්ල: {complaint}\nවාහන ඡායාරූප: {vehiclePhotos} (මේ chat එකේ එක් කරන්න)\nBill ඡායාරූප: {billPhotos} (මේ chat එකේ එක් කරන්න)" },
+    waBookingMsg: { en: "New booking from AUTO LEGEND website ({ref})\nType: {type}\nName: {name}\nPhone: {phone}\nVehicle: {vehicle}\nPlate: {plate}\nPreferred: {date} {time}\nServices: {services}\nWork: {work}\nComplaint: {complaint}\nVehicle photos: {vehiclePhotos} (please attach in this chat)\nBill photos: {billPhotos} (please attach in this chat)\nAdmin (shop only): {adminLink}", si: "AUTO LEGEND website එකෙන් අලුත් booking එකක් ({ref})\nවර්ගය: {type}\nනම: {name}\nදුරකථනය: {phone}\nවාහනය: {vehicle}\nඅංක තහඩුව: {plate}\nකැමති වෙලාව: {date} {time}\nසේවා: {services}\nවැඩේ: {work}\nපැමිණිල්ල: {complaint}\nවාහන ඡායාරූප: {vehiclePhotos} (මේ chat එකේ එක් කරන්න)\nBill ඡායාරූප: {billPhotos} (මේ chat එකේ එක් කරන්න)\nAdmin (shop එකට විතරයි): {adminLink}" },
     successSubWa: { en: "WhatsApp should have opened with your booking message — press Send there to finish, and attach your photos in that chat. We will call you to confirm your time.", si: "ඔබේ booking පණිවිඩය සමඟ WhatsApp එක විවෘත වී තිබිය යුතුය — එහි Send ඔබා අවසන් කරන්න, ඡායාරූප එම chat එකටම එක් කරන්න. ඔබේ වෙලාව තහවුරු කිරීමට අපි ඔබට අමතන්නෙමු." },
   };
 
   var LS_LANG = "al_lang";
   var lang = "en";
+  var hadSavedLang = false;
   try {
     var saved = localStorage.getItem(LS_LANG);
-    if (saved === "si" || saved === "en") lang = saved;
+    if (saved === "si" || saved === "en") { lang = saved; hadSavedLang = true; }
   } catch (e) { /* storage unavailable: default English */ }
 
   function t(key, params) {
@@ -185,6 +186,7 @@
   if (gateSi) gateSi.addEventListener("click", function () { apply("si"); hideGate(); });
 
   apply(lang);
+  if (hadSavedLang) hideGate();
 
   window.ALI18N = {
     t: t,
