@@ -167,3 +167,13 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 body.screen-blur main,body.screen-blur .topbar,body.screen-blur footer{filter:blur(14px)}
 @media print{body *{display:none !important}body::after{content:"AUTO LEGEND — Printing is disabled for privacy";display:block;padding:40px;font-family:Arial,sans-serif;font-size:18px;color:#000}}
 
+
+/* ---------- Admin Only (same-page admin) ---------- */
+.admin-only-card{margin-top:22px;background:var(--panel);border:1.5px dashed rgba(255,36,43,.45);border-radius:18px;padding:26px 20px}
+.admin-only-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.admin-only-head h2{font-size:24px}
+.admin-only-head h2 span{color:var(--red2)}
+.admin-only-head p{color:var(--muted);font-size:13px;margin-top:3px}
+.admin-dash-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:8px}
+@media(max-width:560px){.admin-top-btn{display:none}}
+@media(min-width:640px){.admin-only-card{padding:30px 28px}}

@@ -316,6 +316,21 @@
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  document.querySelectorAll(".admin-only-trigger").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sec = $("adminSection");
+      if (!sec) return;
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () {
+        var pw = $("loginPassword");
+        var loginView = $("loginView");
+        if (pw && loginView && !loginView.classList.contains("hidden")) {
+          try { pw.focus({ preventScroll: true }); } catch (e) { pw.focus(); }
+        }
+      }, 450);
+    });
+  });
+
   document.querySelectorAll(".share-wa-btn").forEach(function (a) {
     a.href = "https://wa.me/?text=" + encodeURIComponent(t("shareMsg") + " " + window.location.href.split("#")[0]);
     a.target = "_blank"; a.rel = "noopener";

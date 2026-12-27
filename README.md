@@ -52,6 +52,9 @@ switches to central database mode with real admin login.
   Admin can view same-device bookings, edit phone numbers and statuses,
   and the panel **auto-locks after 5 minutes** idle so one customer's
   data is not left visible to the next person on a shared device.
+  The same admin login also appears as the **Admin Only** card on the
+  customer page itself (one interface: customers use the form above,
+  staff unlock Admin Only below it); the direct `/admin/` link also works.
 - Honest limit: on a static GitHub Pages site the admin password is a
   casual-access deterrent, not server-side security. For hard security
   use Supabase database mode.
